@@ -8,7 +8,8 @@ export default function Titulo({ texto, como: Tag = 'h2', className, id }: Props
   return (
     <Tag className={className} id={id} data-revela="titulo">
       {palavras.map((p, i) => (
-        <Fragment key={i}>
+        // a chave inclui o texto: no outro idioma as palavras nascem de novo, já visíveis
+        <Fragment key={`${texto}-${i}`}>
           {i > 0 && ' '}
           <span className="palavra">
             <span style={{ '--i': i } as CSSProperties}>{p}</span>

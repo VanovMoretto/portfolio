@@ -12,7 +12,7 @@ export default function Services() {
           {t('servicos.lead')}
         </p>
 
-        <ul className={s.linhas} data-revela="grupo">
+        <ul className={s.linhas} data-revela="grupo" data-linhas>
           {t('servicos.itens', { returnObjects: true }).map((x, i) => (
             // key pelo índice: o texto muda com o idioma
             <li key={i}>

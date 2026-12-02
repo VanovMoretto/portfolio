@@ -1,9 +1,56 @@
+import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { CSSProperties } from 'react'
 import Titulo from './Titulo'
-import { diretorio, linkWhatsApp, outrosProjetos, projetos, type Projeto } from '../data'
+import { diretorio, ligno, outrosProjetos, projetos, type Projeto } from '../data'
+import { alturaTopo, gsap, LARGO, MOVIMENTO, ScrollTrigger, useGSAP } from '../movimento'
 import Seta from './Seta'
 import s from './Projects.module.css'
+
+function Ligno() {
+  const { t } = useTranslation()
+  const numeros = t('projetos.ligno.numeros', { returnObjects: true })
+
+  return (
+    <article className={`${s.caso} ${s.ligno}`} data-revela="cortina">
+      <div className={s.casoTopo}>
+        <div className={s.casoTexto} data-revela="grupo">
+          <span className="status" data-s={ligno.status}>
+            {t(`projetos.status.${ligno.status}`)}
+          </span>
+          <Titulo como="h3" className={s.casoNome} texto={t('projetos.ligno.nome')} />
+          <p className={s.casoGancho}>{t('projetos.ligno.gancho')}</p>
+          <p>{t('projetos.ligno.resumo')}</p>
+          <p>{t('projetos.ligno.comoFunciona')}</p>
+        </div>
+        <figure className={s.lignoTela}>
+          <img
+            src={ligno.imagem}
+            alt={t('projetos.ligno.telas')}
+            width={1600}
+            height={1000}
+            loading="lazy"
+            data-paralaxe="6"
+          />
+          <figcaption>{t('projetos.ligno.ficticio')}</figcaption>
+        </figure>
+      </div>
+
+      <dl className={s.numeros} data-revela="grupo">
+        {numeros.map((d, i) => (
+          <div key={i}>
+            <dt data-contar={ligno.numeros[i]}>{ligno.numeros[i]}</dt>
+            <dd>{d}</dd>
+          </div>
+        ))}
+      </dl>
+      <ul className="tags" data-revela="subir">
+        {ligno.tags.map((tag) => (
+          <li key={tag}>{tag}</li>
+        ))}
+      </ul>
+    </article>
+  )
+}
 
 function Diretorio() {
   const { t } = useTranslation()
@@ -18,18 +65,11 @@ function Diretorio() {
           <p>{t('projetos.diretorio.resumo')}</p>
           <p>{t('projetos.diretorio.comoFunciona')}</p>
         </div>
-        <div className={s.telas} role="img" aria-label={t('projetos.diretorio.telas')} data-revela="grupo">
+        <div className={s.telas} role="img" aria-label={t('projetos.diretorio.telas')}>
           {diretorio.telas.map((src, i) => (
-            <img
-              key={src}
-              className="paralaxe"
-              style={{ '--p': `${16 + i * 26}px` } as CSSProperties}
-              src={src}
-              alt=""
-              width={780}
-              height={1688}
-              loading="lazy"
-            />
+            <div key={src} data-paralaxe={4 + i * 7}>
+              <img src={src} alt="" width={780} height={1688} loading="lazy" />
+            </div>
           ))}
         </div>
       </div>
@@ -74,9 +114,6 @@ function Diretorio() {
             <a href={diretorio.concierge.demo} target="_blank" rel="noreferrer">
               {t('projetos.verOnline')} <Seta fora />
             </a>
-            <a href={linkWhatsApp(t('projetos.queroMensagem'))} target="_blank" rel="noreferrer">
-              {t('projetos.queroNoHotel')} <Seta fora />
-            </a>
           </div>
         </div>
       </div>
@@ -86,6 +123,7 @@ function Diretorio() {
 
 function Links({ p }: { p: Projeto }) {
   const { t } = useTranslation()
+  if (!p.demo && !p.repo) return null
   return (
     <div className={s.links}>
       {p.demo && (
@@ -102,7 +140,7 @@ function Links({ p }: { p: Projeto }) {
   )
 }
 
-// a captura vira link para a demo, com o selo "Ver online" que aparece no hover
+// a captura vira link para a demo, com o selo "Ver online" e o cursor "Ver"
 function Imagem({
   p,
   nome,
@@ -126,6 +164,7 @@ function Imagem({
       target="_blank"
       rel="noreferrer"
       aria-label={`${t('projetos.verOnline')}: ${nome}`}
+      data-cursor="ver"
     >
       {img}
       <span className={s.selo} aria-hidden="true">
@@ -135,27 +174,30 @@ function Imagem({
   )
 }
 
-function Destaque({ p }: { p: Projeto }) {
+function Cartao({ p }: { p: Projeto }) {
   const { t } = useTranslation()
   const nome = t(`projetos.itens.${p.id}.nome`)
   return (
-    <article className={s.destaque}>
-      <div className={s.quadro} data-revela="cortina">
-        <Imagem p={p} nome={nome} largura={1280} altura={800} />
-      </div>
-      <div className={s.destaqueTexto} data-revela="grupo">
-        <span className="status" data-s={p.status}>
-          {t(`projetos.status.${p.status}`)}
-        </span>
-        <h3>{nome}</h3>
-        <p className={s.gancho}>{t(`projetos.itens.${p.id}.gancho`)}</p>
-        <p>{t(`projetos.itens.${p.id}.resumo`)}</p>
-        <ul className="tags">
-          {p.tags.map((tag) => (
-            <li key={tag}>{tag}</li>
-          ))}
-        </ul>
-        <Links p={p} />
+    <article className={s.cartao} data-cartao>
+      <div className={s.cartaoCorpo} data-corpo>
+        <div className={s.quadro}>
+          <Imagem p={p} nome={nome} largura={1280} altura={800} />
+        </div>
+        <div className={s.cartaoTexto}>
+          <span className="status" data-s={p.status}>
+            {t(`projetos.status.${p.status}`)}
+          </span>
+          <h3>{nome}</h3>
+          <p className={s.gancho}>{t(`projetos.itens.${p.id}.gancho`)}</p>
+          <p>{t(`projetos.itens.${p.id}.resumo`)}</p>
+          <ul className="tags">
+            {p.tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+          <Links p={p} />
+        </div>
+        <div className={s.veu} data-veu aria-hidden="true" />
       </div>
     </article>
   )
@@ -163,6 +205,55 @@ function Destaque({ p }: { p: Projeto }) {
 
 export default function Projects() {
   const { t } = useTranslation()
+  const pilha = useRef<HTMLDivElement>(null)
+
+  // os cartões ficam presos no topo e o próximo sobe por cima; o de trás encolhe e escurece
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia()
+      mm.add(`${MOVIMENTO} and ${LARGO}`, () => {
+        const cartoes = gsap.utils.toArray<HTMLElement>('[data-cartao]')
+        const passo = 22
+        const topo = (i: number) => alturaTopo() + 28 + i * passo
+        // só prende o cartão que cabe inteiro na tela; os outros rolam normalmente
+        const cabe = () => cartoes.every((c, i) => c.offsetHeight <= innerHeight - topo(i) - 16)
+        const ultimo = cartoes[cartoes.length - 1]
+
+        cartoes.forEach((c, i) => {
+          if (i === cartoes.length - 1) return
+          ScrollTrigger.create({
+            trigger: c,
+            start: () => `top ${topo(i)}px`,
+            endTrigger: ultimo,
+            end: () => (cabe() ? `top ${topo(cartoes.length - 1)}px` : `top ${topo(i)}px`),
+            pin: true,
+            pinSpacing: false,
+            invalidateOnRefresh: true,
+          })
+          const cobrir = {
+            trigger: cartoes[i + 1],
+            start: 'top bottom',
+            end: () => `top ${topo(i + 1)}px`,
+            scrub: true,
+            invalidateOnRefresh: true,
+          }
+          gsap.to(c.querySelector('[data-corpo]'), { scale: 0.9, ease: 'none', scrollTrigger: cobrir })
+          gsap.to(c.querySelector('[data-veu]'), { opacity: 0.6, ease: 'none', scrollTrigger: cobrir })
+        })
+
+        // cada cartão entra subindo e girando um pouco
+        cartoes.forEach((c) => {
+          gsap.from(c.querySelector('[data-corpo]'), {
+            yPercent: 14, rotationX: -12, transformPerspective: 1400, transformOrigin: '50% 100%', duration: 1.3, ease: 'expo.out',
+            scrollTrigger: { trigger: c, start: 'top 92%', once: true },
+          })
+        })
+      })
+      return () => mm.revert()
+    },
+    { scope: pilha },
+  )
+
   return (
     <section id="projetos" className="secao">
       <Titulo className="titulo" texto={t('projetos.titulo')} />
@@ -170,10 +261,14 @@ export default function Projects() {
         {t('projetos.lead')}
       </p>
 
+      <Ligno />
       <Diretorio />
-      {projetos.map((p) => (
-        <Destaque key={p.id} p={p} />
-      ))}
+
+      <div className={s.pilha} ref={pilha}>
+        {projetos.map((p) => (
+          <Cartao key={p.id} p={p} />
+        ))}
+      </div>
 
       <h3 className={s.outrosTitulo} data-revela="subir">
         {t('projetos.outros')}

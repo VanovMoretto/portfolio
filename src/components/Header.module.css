@@ -6,10 +6,17 @@
 .trilho li::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--marcador) }
 @keyframes letreiro { to { translate: -50% 0 } }
 
+.fixo { position: fixed; inset: 0 0 auto; z-index: 30 }
 .topo {
-  position: sticky; top: 0; z-index: 20; background: var(--fundo);
-  border-bottom: 1px solid var(--linha);
+  position: relative; border-bottom: 1px solid var(--linha);
+  background: color-mix(in srgb, var(--fundo) 82%, transparent);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px);
 }
+.progresso {
+  position: absolute; inset: auto 0 -1px 0; height: 2px; background: var(--destaque);
+  transform-origin: 0 50%; transform: scaleX(0);
+}
+@media (prefers-reduced-motion: reduce) { .progresso { display: none } }
 .barra {
   width: min(var(--largura), 100% - 48px); margin-inline: auto; min-height: 72px;
   display: flex; align-items: center; gap: 20px;
@@ -42,15 +49,4 @@
 @media (max-width: 380px) {
   .barra { gap: 8px }
   .pedir { padding: 0 12px; font-size: .8125rem }
-}
-
-/* progresso de leitura, onde o navegador anima pelo scroll */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .topo::after {
-      content: ''; position: absolute; inset: auto 0 -1px 0; height: 2px; background: var(--destaque); transform-origin: 0 50%;
-      animation: leitura linear both; animation-timeline: scroll(root);
-    }
-    @keyframes leitura { from { scale: 0 1 } to { scale: 1 1 } }
-  }
 }

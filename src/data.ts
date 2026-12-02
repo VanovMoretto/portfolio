@@ -5,6 +5,8 @@ export const perfil = {
   whatsapp: '5514991190427',
   // caminho em public/, ex.: 'vanov.webp'. Sem foto, aparece o monograma.
   foto: 'vanov.webp' as string | undefined,
+  // currículo em PDF em public/, ex.: 'curriculo.pdf'. Sem arquivo, o botão não aparece.
+  curriculo: undefined as string | undefined,
 }
 
 export const linkWhatsApp = (mensagem: string) => `https://wa.me/${perfil.whatsapp}?text=${encodeURIComponent(mensagem)}`
@@ -28,15 +30,17 @@ export const back: Tech[] = [
   { nome: 'Node.js', cor: '#5fa04e' },
 ]
 
-export type Status = 'producao' | 'aprovado' | 'desenvolvimento' | 'uso' | 'venda' | 'final' | 'cliente' | 'estudo'
-
-export const necessidades = ['site', 'sistema', 'cardapio', 'guia', 'outro'] as const
-export type Necessidade = (typeof necessidades)[number]
-
-export const prazos = ['semPressa', 'mes', 'urgente'] as const
-export type Prazo = (typeof prazos)[number]
+export type Status = 'producao' | 'aprovado' | 'desenvolvimento' | 'uso' | 'venda' | 'pessoal' | 'piloto' | 'final' | 'cliente' | 'estudo'
 
 const gh = 'https://github.com/VanovMoretto/'
+
+// Ligno: repositório privado e app só com login; imagens do modo demonstração (dados fictícios)
+export const ligno = {
+  status: 'piloto' as Status,
+  tags: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Cloudflare Pages', 'PWA', 'Vitest'],
+  imagem: 'projetos/ligno.webp',
+  numeros: [310, 133, 22, 4],
+}
 
 // Diretório de Serviços: só imagens e texto (sem demo nem código, por contrato)
 export const diretorio = {
@@ -50,7 +54,7 @@ export const diretorio = {
   concierge: { status: 'venda' as Status, demo: 'https://digital-concierge-5rj.pages.dev/' },
 }
 
-export type ProjetoId = 'leadManager' | 'restmenu' | 'painterRobot' | 'coworking'
+export type ProjetoId = 'leadManager' | 'totemize' | 'familia' | 'restmenu' | 'coworking'
 
 export type Projeto = {
   id: ProjetoId
@@ -71,6 +75,20 @@ export const projetos: Projeto[] = [
     imagem: 'projetos/lead-manager.webp',
   },
   {
+    // app de desktop entregue ao hotel: sem código nem link
+    id: 'totemize',
+    tags: ['Node.js', 'JavaScript', 'FFmpeg', 'Fluent UI'],
+    status: 'uso',
+    imagem: 'projetos/totemize.webp',
+  },
+  {
+    // repositório privado com dados da família: só imagens com dados fictícios
+    id: 'familia',
+    tags: ['React', 'TypeScript', 'TanStack Query', 'Supabase', 'PWA', 'Vitest'],
+    status: 'pessoal',
+    imagem: 'projetos/gestao-familia.webp',
+  },
+  {
     id: 'restmenu',
     tags: ['React', 'TypeScript', 'Supabase', 'i18next'],
     status: 'final',
@@ -81,14 +99,6 @@ export const projetos: Projeto[] = [
 ]
 
 export const outrosProjetos: Projeto[] = [
-  {
-    id: 'painterRobot',
-    tags: ['React', 'JavaScript'],
-    status: 'cliente',
-    repo: gh + 'PainterRobot',
-    demo: 'https://painter-robot.vercel.app',
-    imagem: 'projetos/painter-robot.webp',
-  },
   {
     id: 'coworking',
     tags: ['React', 'TypeScript', 'Firebase'],

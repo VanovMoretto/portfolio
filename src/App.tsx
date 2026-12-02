@@ -3,56 +3,46 @@ import { useTranslation } from 'react-i18next'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Projects from './components/Projects'
+import Letreiro from './components/Letreiro'
 import Services from './components/Services'
 import About from './components/About'
-import Orcamento from './components/Orcamento'
+import Contato from './components/Contato'
 import Social from './components/Social'
+import Cursor from './components/Cursor'
 import { perfil } from './data'
+import { ScrollTrigger, Suave, useMovimento } from './movimento'
 
 export default function App() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  useMovimento()
 
-  // marca o que entrou na tela; o CSS cuida da animação
+  // outro idioma muda a altura dos textos: os gatilhos do scroll precisam se recalcular
   useEffect(() => {
-    const observar = (threshold: number) => {
-      const io = new IntersectionObserver(
-        (entradas) =>
-          entradas.forEach((e) => {
-            if (!e.isIntersecting) return
-            // o que está dentro de uma cortina entra junto com ela
-            ;[e.target, ...e.target.querySelectorAll('[data-revela]')].forEach((el) => el.setAttribute('data-visto', ''))
-            io.unobserve(e.target)
-          }),
-        { rootMargin: '0px 0px -8% 0px', threshold },
-      )
-      return io
-    }
-    const geral = observar(0.12)
-    // a cortina começa quase fechada (1px à mostra): qualquer pixel visível já conta
-    const cortina = observar(0)
-    document.querySelectorAll('[data-revela]').forEach((el) =>
-      (el.getAttribute('data-revela') === 'cortina' ? cortina : geral).observe(el),
-    )
-    return () => {
-      geral.disconnect()
-      cortina.disconnect()
-    }
-  }, [])
+    const id = requestAnimationFrame(() => ScrollTrigger.refresh())
+    return () => cancelAnimationFrame(id)
+  }, [i18n.language])
 
   return (
     <>
       <Header />
-      <main id="topo">
-        <Hero />
-        <Projects />
-        <Services />
-        <About />
-        <Orcamento />
-      </main>
-      <footer className="rodape">
-        <p>{t('rodape', { ano: new Date().getFullYear(), nome: perfil.nome })}</p>
-        <Social pequeno />
-      </footer>
+      <Cursor />
+      <div id="suave">
+        <div id="suave-conteudo">
+          <Suave />
+          <main id="topo">
+            <Hero />
+            <Projects />
+            <Letreiro />
+            <Services />
+            <About />
+            <Contato />
+          </main>
+          <footer className="rodape">
+            <p>{t('rodape', { ano: new Date().getFullYear(), nome: perfil.nome })}</p>
+            <Social pequeno />
+          </footer>
+        </div>
+      </div>
     </>
   )
 }

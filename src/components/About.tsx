@@ -97,7 +97,7 @@ export default function About() {
 
       <div className={s.ferramentas}>
         <h3 data-revela="subir">{t('sobre.stackTitulo')}</h3>
-        <div data-revela="subir" style={{ '--d': '150ms' } as CSSProperties}>
+        <div data-revela="subir" data-atraso="0.15">
           <Orbita />
         </div>
       </div>

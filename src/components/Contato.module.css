@@ -1,0 +1,37 @@
+.faixa { background: var(--campo); color: var(--sobre-campo) }
+.grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 88px); align-items: center }
+.chamada :global(.lead) { color: var(--sobre-campo-2) }
+.chamada :global(.titulo) { max-width: 12ch }
+.convite { font-size: clamp(2.6rem, 6.4vw, 5.25rem) }
+.cv { margin-top: 32px }
+
+/* canais: uma linha por meio de contato, a linha inteira é o link */
+.canais { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgb(255 255 255 / .14) }
+.canais li { border-bottom: 1px solid rgb(255 255 255 / .14) }
+.canais a {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px;
+  padding: 20px 4px; color: inherit; text-decoration: none;
+  transition: padding .45s var(--suave-saida, cubic-bezier(.2, .7, .2, 1)), color .2s;
+}
+.icone {
+  width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px;
+  background: rgb(255 255 255 / .08); transition: background-color .25s, color .25s;
+}
+.icone svg { width: 22px; height: 22px }
+.texto { display: grid; gap: 2px; min-width: 0 }
+.texto strong { font-family: var(--titulo); font-stretch: 112%; font-weight: 700; font-size: 1.1875rem }
+.texto span { color: var(--sobre-campo-2); font-size: .9688rem; overflow-wrap: anywhere }
+.seta { width: 22px; height: 22px; color: var(--sobre-campo-2); transition: translate .45s var(--suave-saida, cubic-bezier(.2, .7, .2, 1)), color .2s }
+.seta svg { width: 100%; height: 100% }
+
+.canais a:hover .icone, .canais a:focus-visible .icone { background: var(--destaque); color: var(--sobre-destaque) }
+.canais a:hover .seta, .canais a:focus-visible .seta { color: var(--sobre-campo); translate: 4px 0 }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .canais a:hover { padding-left: 12px }
+}
+
+@media (max-width: 900px) { .grade { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 420px) {
+  .canais a { gap: 14px; padding-block: 16px }
+  .icone { width: 42px; height: 42px }
+}

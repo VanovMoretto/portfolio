@@ -1,0 +1,18 @@
+.letreiro {
+  overflow: hidden; padding: clamp(28px, 4vw, 48px) 0; background: var(--campo); color: var(--sobre-campo);
+  margin-inline: -2vw; transform-origin: 50% 50%;
+}
+.linha { display: flex; width: max-content; will-change: transform }
+.linha + .linha { margin-top: 6px; color: var(--sobre-campo-2) }
+.linha ul { display: flex; margin: 0; padding: 0; list-style: none }
+.linha li {
+  display: flex; align-items: center; gap: clamp(20px, 3vw, 40px); padding-right: clamp(20px, 3vw, 40px);
+  font-family: var(--titulo); font-stretch: 120%; font-weight: 800; font-size: clamp(2.4rem, 6.5vw, 5.75rem);
+  line-height: 1.05; letter-spacing: -.03em; white-space: nowrap;
+}
+.linha li::after {
+  content: ''; flex: none; width: .32em; height: .32em; border-radius: 50%; background: var(--marcador);
+}
+.contorno { color: transparent; -webkit-text-stroke: 1.5px currentColor }
+.linha + .linha .contorno { -webkit-text-stroke-color: var(--sobre-campo-2) }
+.linha:first-child .contorno { -webkit-text-stroke-color: var(--sobre-campo) }
