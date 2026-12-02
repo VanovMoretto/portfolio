@@ -27,8 +27,8 @@ export default function Contato() {
         faixa?.addEventListener('pointerenter', devagar)
         faixa?.addEventListener('pointerleave', normal)
         gsap.from('[data-convite]', {
-          scale: 0.72,
-          yPercent: 30,
+          // só cresce, ancorado embaixo à esquerda: deslocar para baixo encostava no texto no celular
+          scale: 0.8,
           transformOrigin: '0% 100%',
           ease: 'none',
           scrollTrigger: { trigger: raiz.current, start: 'top bottom', end: 'top 30%', scrub: true },
