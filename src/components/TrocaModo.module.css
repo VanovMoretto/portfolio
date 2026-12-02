@@ -1,0 +1,35 @@
+.troca {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 18px;
+  padding: 6px 16px 6px 6px; border-radius: 999px; text-decoration: none; color: var(--tinta-2);
+  font-size: .9375rem; background: color-mix(in srgb, var(--afundado) 70%, transparent);
+  box-shadow: inset 0 0 0 1px var(--linha);
+  transition: color .25s, box-shadow .25s, background-color .25s;
+}
+.troca strong { color: var(--tinta); font-weight: 600 }
+.troca > svg { width: 16px; height: 16px; flex: none; transition: translate .4s var(--suave-saida, ease) }
+.icone {
+  width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 50%;
+  background: var(--destaque); color: var(--sobre-destaque);
+}
+.icone svg { width: 16px; height: 16px }
+.troca:hover { color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--destaque) }
+.troca:hover > svg { translate: 4px 0 }
+
+/* rodapé: só o texto, sem a pílula */
+.compacto { margin-top: 0; padding: 0; background: none; box-shadow: none; font-size: .875rem }
+.compacto .icone { width: 24px; height: 24px }
+.compacto .icone svg { width: 13px; height: 13px }
+.compacto:hover { box-shadow: none }
+
+/* topo fixo: ícone + rótulo curto; abaixo de 1100px, só o ícone */
+.topo {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px 0 6px; border-radius: 999px;
+  color: var(--tinta-2); text-decoration: none; font-size: .875rem; font-weight: 600; white-space: nowrap;
+  box-shadow: inset 0 0 0 1px var(--linha); transition: color .25s, box-shadow .25s;
+}
+.topo .icone { width: 30px; height: 30px }
+.topo:hover { color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--destaque) }
+@media (max-width: 1100px) {
+  .topo { padding: 0 6px }
+  .rotuloTopo { display: none }
+}

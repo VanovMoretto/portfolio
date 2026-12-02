@@ -99,11 +99,14 @@ function Ligno() {
           </div>
         ))}
       </dl>
-      <ul className="tags" data-revela="subir">
-        {ligno.tags.map((tag) => (
-          <li key={tag}>{tag}</li>
-        ))}
-      </ul>
+      <div className={s.rodapeCaso} data-revela="subir">
+        <ul className="tags">
+          {ligno.tags.map((tag) => (
+            <li key={tag}>{tag}</li>
+          ))}
+        </ul>
+        <Privado />
+      </div>
     </article>
   )
 }
@@ -126,14 +129,7 @@ function LignoBasico() {
           <p>{t('projetos.ligno.comoFunciona')}</p>
         </div>
         <figure className={s.lignoTela}>
-          <img
-            src={ligno.imagem}
-            alt={t('projetos.ligno.telas')}
-            width={1600}
-            height={1000}
-            loading="lazy"
-            data-paralaxe="6"
-          />
+          <img src={ligno.imagem} alt={t('projetos.ligno.telas')} width={1600} height={1000} loading="lazy" data-paralaxe="6" />
           <figcaption>{t('projetos.ligno.ficticio')}</figcaption>
         </figure>
       </div>
@@ -146,11 +142,14 @@ function LignoBasico() {
           </div>
         ))}
       </dl>
-      <ul className="tags" data-revela="subir">
-        {ligno.tags.map((tag) => (
-          <li key={tag}>{tag}</li>
-        ))}
-      </ul>
+      <div className={s.rodapeCaso} data-revela="subir">
+        <ul className="tags">
+          {ligno.tags.map((tag) => (
+            <li key={tag}>{tag}</li>
+          ))}
+        </ul>
+        <Privado />
+      </div>
     </article>
   )
 }
@@ -158,6 +157,7 @@ function LignoBasico() {
 function Diretorio() {
   const { t } = useTranslation()
   const unidades = t('projetos.diretorio.unidades', { returnObjects: true })
+  const secoes = t('projetos.diretorio.secoes', { returnObjects: true })
 
   return (
     <article className={s.caso} data-revela="cortina">
@@ -165,16 +165,23 @@ function Diretorio() {
         <div className={s.casoTexto} data-revela="grupo">
           <Titulo como="h3" className={s.casoNome} texto={t('projetos.diretorio.nome')} />
           <p className={s.casoGancho}>{t('projetos.diretorio.gancho')}</p>
+        </div>
+        <div className={s.casoTexto} data-revela="grupo">
           <p>{t('projetos.diretorio.resumo')}</p>
           <p>{t('projetos.diretorio.comoFunciona')}</p>
         </div>
-        <div className={s.telas} role="img" aria-label={t('projetos.diretorio.telas')}>
-          {diretorio.telas.map((src, i) => (
-            <div key={src} data-paralaxe={4 + i * 7} data-inclina>
-              <img src={src} alt="" width={780} height={1688} loading="lazy" />
-            </div>
-          ))}
-        </div>
+      </div>
+
+      {/* uma tela de cada hotel: o mesmo código, quatro identidades */}
+      <div className={s.telas} role="group" aria-label={t('projetos.diretorio.telas')}>
+        {diretorio.telas.map((src, i) => (
+          <figure key={src} data-paralaxe={3 + (i % 2) * 6}>
+            <img src={src} alt="" width={780} height={1688} loading="lazy" />
+            <figcaption>
+              <strong>{unidades[i]?.nome}</strong> {secoes[i]}
+            </figcaption>
+          </figure>
+        ))}
       </div>
 
       <div className={s.casoBase} data-revela="grupo">
@@ -206,6 +213,9 @@ function Diretorio() {
               <li key={tag}>{tag}</li>
             ))}
           </ul>
+          <div className={s.privadoCaso}>
+            <Privado />
+          </div>
         </div>
         <div className={s.concierge}>
           <h4>{t('projetos.diretorio.concierge.nome')}</h4>
@@ -224,9 +234,22 @@ function Diretorio() {
   )
 }
 
+// projetos sem repositório público: um selo explica que o código é privado
+export function Privado() {
+  const { t } = useTranslation()
+  return (
+    <span className={s.privado}>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+        <rect x="3" y="7" width="10" height="7" rx="1.6" />
+        <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+      </svg>
+      {t('projetos.privado')}
+    </span>
+  )
+}
+
 function Links({ p }: { p: Projeto }) {
   const { t } = useTranslation()
-  if (!p.demo && !p.repo) return null
   return (
     <div className={s.links}>
       {p.demo && (
@@ -234,10 +257,12 @@ function Links({ p }: { p: Projeto }) {
           {t('projetos.verOnline')} <Seta fora />
         </a>
       )}
-      {p.repo && (
+      {p.repo ? (
         <a href={p.repo} target="_blank" rel="noreferrer">
           {t('projetos.codigo')} <Seta fora />
         </a>
+      ) : (
+        <Privado />
       )}
     </div>
   )
@@ -283,7 +308,7 @@ function Cartao({ p }: { p: Projeto }) {
   return (
     <article className={s.cartao} data-cartao>
       <div className={s.cartaoCorpo} data-corpo>
-        <div className={s.quadro} data-inclina>
+        <div className={s.quadro}>
           <Imagem p={p} nome={nome} largura={1280} altura={800} />
         </div>
         <div className={s.cartaoTexto}>
@@ -347,7 +372,12 @@ export default function Projects() {
         // cada cartão entra subindo e girando um pouco
         cartoes.forEach((c) => {
           gsap.from(c.querySelector('[data-corpo]'), {
-            yPercent: 14, rotationX: -12, transformPerspective: 1400, transformOrigin: '50% 100%', duration: 1.3, ease: 'expo.out',
+            yPercent: 14,
+            rotationX: -12,
+            transformPerspective: 1400,
+            transformOrigin: '50% 100%',
+            duration: 1.3,
+            ease: 'expo.out',
             scrollTrigger: { trigger: c, start: 'top 92%', once: true },
           })
         })
@@ -373,30 +403,32 @@ export default function Projects() {
         ))}
       </div>
 
-      <h3 className={s.outrosTitulo} data-revela="subir">
-        {t('projetos.outros')}
-      </h3>
-      <div className={s.outros} data-revela="grupo">
-        {outrosProjetos.map((p) => {
-          const nome = t(`projetos.itens.${p.id}.nome`)
-          return (
-            <article key={p.id} className={s.outro}>
-              <div data-inclina>
-                <Imagem p={p} nome={nome} largura={800} altura={500} miniatura />
-              </div>
-              <div>
-                <span className="status" data-s={p.status}>
-                  {t(`projetos.status.${p.status}`)}
-                </span>
-                <h4>{nome}</h4>
-                <p className={s.gancho}>{t(`projetos.itens.${p.id}.gancho`)}</p>
-                <p>{t(`projetos.itens.${p.id}.resumo`)}</p>
-                <Links p={p} />
-              </div>
-            </article>
-          )
-        })}
-      </div>
+      {outrosProjetos.length > 0 && (
+        <>
+          <h3 className={s.outrosTitulo} data-revela="subir">
+            {t('projetos.outros')}
+          </h3>
+          <div className={s.outros} data-revela="grupo">
+            {outrosProjetos.map((p) => {
+              const nome = t(`projetos.itens.${p.id}.nome`)
+              return (
+                <article key={p.id} className={s.outro}>
+                  <Imagem p={p} nome={nome} largura={800} altura={500} miniatura />
+                  <div>
+                    <span className="status" data-s={p.status}>
+                      {t(`projetos.status.${p.status}`)}
+                    </span>
+                    <h4>{nome}</h4>
+                    <p className={s.gancho}>{t(`projetos.itens.${p.id}.gancho`)}</p>
+                    <p>{t(`projetos.itens.${p.id}.resumo`)}</p>
+                    <Links p={p} />
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+        </>
+      )}
     </section>
   )
 }

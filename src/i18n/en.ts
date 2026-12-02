@@ -3,7 +3,7 @@ import type { Mensagens } from './pt'
 const en: Mensagens = {
   meta: {
     titulo: 'Vanov Moretto | Full-stack developer and software implementation',
-    descricao: 'Vanov Moretto, full-stack developer (React, TypeScript, Supabase) who also implements software: configuration, team training and follow-up. Systems in production at a hotel chain. Open to remote roles, or hybrid in Rio Grande do Sul, Brazil.',
+    descricao: 'Vanov Moretto, full-stack developer (React, TypeScript, Supabase) who also implements software: configuration, team training and follow-up. Systems in production at a hotel chain. Open to remote roles, including international ones.',
   },
   nav: { rotulo: 'Main navigation', projetos: 'Projects', servicos: 'How I work', sobre: 'About', contato: 'Get in touch' },
   tema: { rotulo: 'Light theme', escuro: 'Dark theme', claro: 'Light theme' },
@@ -11,25 +11,22 @@ const en: Mensagens = {
 
   abertura: { papel: 'Full-stack developer and software implementation' },
 
-  faixa: [
-    'Open to developer and implementation roles',
-    'Remote, or hybrid in southern Brazil',
-    'React, TypeScript and Supabase',
-    'Portuguese, English and Spanish',
-    'Software in production at Swan Hotels',
-  ],
+  modo: {
+    paraBasico: { pergunta: 'Short on time?', acao: 'See the quick version', curto: 'Quick version' },
+    paraOusado: { pergunta: 'Want to see more?', acao: 'See the full, animated version', curto: 'Full version' },
+  },
 
   hero: {
     titulo: 'I build and roll out software teams use every day.',
-    intro: "I'm Vanov Moretto, a full-stack developer (React, TypeScript, Supabase). Beyond coding, I take the system into the daily routine: I map the process, configure it, train the people who use it and follow up afterwards. My systems run today at a hotel chain.",
+    intro: "I'm Vanov Moretto, a full-stack developer (React, TypeScript, Supabase). Beyond coding, I take the system into the daily routine: I map the process, configure it, train the people who use it and follow up afterwards. For over ten years I've used business systems like TOTVS, Oracle MICROS and Bitrix24 on the operations side, and today my systems run at a hotel chain.",
     disponivel: 'Open to developer and implementation roles',
-    modelo: 'Remote, or hybrid in Rio Grande do Sul',
+    modelo: 'Remote, open to international roles',
     contato: 'Get in touch',
     curriculo: 'Résumé (PDF)',
     verProjetos: 'See projects',
     vitrine: 'Ligno and Diretório de Serviços, two of my systems',
     prova: [
-      'Guest guide in about 160 rooms at Swan Novo Hamburgo, hired for 3 more hotels',
+      'Guest guide in production at all 4 Swan hotels, starting with 160 rooms in Novo Hamburgo',
       'Events CRM used every day by a sales team',
       'SaaS for woodworking shops with 443 automated tests',
     ],
@@ -38,7 +35,7 @@ const en: Mensagens = {
   manifesto: 'Good code is the code a team uses on *Monday morning.* I build it, *roll it out,* train the people who use it and stay close until it becomes *routine.*',
 
   stack: {
-    React: ['Ligno', 'Diretório de Serviços', 'Verto', 'Gestão da Família', 'Irius Gastronomia', 'Coworking'],
+    React: ['Ligno', 'Diretório de Serviços', 'Verto', 'Gestão da Família', 'Irius Gastronomia'],
     TypeScript: ['Ligno', 'Diretório de Serviços', 'Verto', 'Gestão da Família', 'Irius Gastronomia', 'This portfolio'],
     'Tailwind CSS': ['Ligno', 'Verto', 'Gestão da Família'],
     JavaScript: ['Totemize (desktop)', 'Astrolábio (version 1)'],
@@ -47,8 +44,10 @@ const en: Mensagens = {
     Vite: ['Every project since 2025'],
     Supabase: ['Ligno: multi-tenant, sign-in and files', 'Verto: sign-in, files and security', 'Gestão da Família: real time and notifications', 'Irius: real-time orders'],
     PostgreSQL: ['Ligno: 22 migrations and 133 tests', 'Verto: business rules in triggers and RLS', 'Gestão da Família', 'Irius Gastronomia'],
-    Firebase: ['Coworking'],
-    'Node.js': ['Totemize: local server, FFmpeg and PDF', 'Coworking'],
+    'Node.js': ['Totemize: local server, FFmpeg and PDF'],
+    'TOTVS Hotelaria': ['Reservations, check-in, billing and night audit at hotels'],
+    'Oracle MICROS': ['Orders and guest charges aboard Norwegian Cruise Line'],
+    Bitrix24: ['Sales CRM: lead sourcing and qualification'],
   },
 
   projetos: {
@@ -58,6 +57,7 @@ const en: Mensagens = {
     verOnline: 'Live demo',
     codigo: 'Code',
     ver: 'View',
+    privado: 'Private code',
     captura: 'Screenshot of {{nome}}',
     status: {
       producao: 'In production',
@@ -102,9 +102,10 @@ const en: Mensagens = {
       entregas: ['Illustrated maintenance manual', '2-hour training for the team', '90-day warranty'],
       concierge: {
         nome: 'Digital Concierge',
-        resumo: "The same idea as a product for any hotel: a ready-made guide, adapted to each one's colors and information.",
+        resumo: "The same idea as a product for any hotel: a ready-made guide, adapted to each one's colors and information. Two hotels outside the chain are now evaluating versions with their own branding.",
       },
-      telas: "Screens from Swan Caxias's Diretório de Serviços: home, breakfast and restaurant",
+      telas: 'One screen from each hotel in the chain: Novo Hamburgo, Generation, Caxias and Rio Grande',
+      secoes: ['Home', 'Check-in and check-out', 'Breakfast', 'Restaurant'],
     },
     itens: {
       leadManager: {
@@ -125,12 +126,7 @@ const en: Mensagens = {
       restmenu: {
         nome: 'Irius Gastronomia',
         gancho: "An order placed on the guest's phone shows up in the kitchen right away.",
-        resumo: "The hotel restaurant's digital menu in 3 languages, with room-service orders, payment by PIX or card and a live board for the front desk and kitchen. The owner edits dishes and prices without touching code.",
-      },
-      coworking: {
-        nome: 'Coworking',
-        gancho: 'Book a room in a few clicks.',
-        resumo: 'Sign-in, bookings and an e-mail to the venue. Modernized in 2026.',
+        resumo: "The hotel restaurant's digital menu in 3 languages, with room-service orders, PIX and card payments in final integration and a live board for the front desk and kitchen. The owner edits dishes and prices without touching code.",
       },
     },
   },
@@ -142,14 +138,19 @@ const en: Mensagens = {
     lead: 'From the database to the day the team starts using it: I own the whole system and talk to its users before writing the first line.',
     itens: [
       {
+        t: 'Implementation and training',
+        d: 'I take the system from code to daily routine: I map the process with the team, configure each location, train the users and write the maintenance manual.',
+        exemplo: 'In Diretório de Serviços',
+      },
+      {
         t: 'From database to interface',
         d: 'I model PostgreSQL with constraints, triggers and Row Level Security, and build the React and TypeScript interface on top of it.',
         exemplo: 'In Verto',
       },
       {
-        t: 'Implementation and training',
-        d: 'I take the system from code to daily routine: I map the process with the team, configure each location, train the users and write the maintenance manual.',
-        exemplo: 'In Diretório de Serviços',
+        t: 'A complete SaaS product',
+        d: 'Many companies on one install, each seeing only its own data, with roles and permissions in the database, link approval with a signature, PDFs, notifications and 443 automated tests.',
+        exemplo: 'In Ligno',
       },
       {
         t: 'Screens for everyday users',
@@ -194,7 +195,7 @@ const en: Mensagens = {
       },
       {
         t: 'I work in three languages',
-        d: 'Native Portuguese, fluent English and Spanish. I spent 3 years serving guests from all over the world on Norwegian Cruise Line ships.',
+        d: 'Native Portuguese, fluent English and Spanish. I spent almost 2 years serving guests from all over the world on Norwegian Cruise Line ships.',
       },
     ],
     stackTitulo: 'Tools I use',
@@ -202,12 +203,13 @@ const en: Mensagens = {
     nucleo: 'My stack',
     dica: 'Hover over or tap a technology',
     legendaFront: 'Interface',
+    legendaSistemas: 'Business systems I operate',
     legendaBack: 'Data and server',
   },
 
   contato: {
     titulo: "Let's talk?",
-    lead: "I'm looking for full-stack developer or software implementation roles, remote or hybrid in Rio Grande do Sul, Brazil. I reply quickly, in English, Portuguese or Spanish.",
+    lead: "I'm looking for remote full-stack developer or software implementation roles, including international ones. I reply quickly, in English, Portuguese or Spanish.",
     escrever: 'Write',
     curriculo: 'Download résumé (PDF)',
     whatsappValor: 'Direct message',

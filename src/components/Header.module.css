@@ -1,11 +1,3 @@
-.faixa { overflow: hidden; background: var(--faixa-fundo); color: var(--sobre-campo-2); font-size: .875rem; font-weight: 500 }
-.trilho { display: flex; width: max-content; animation: letreiro 48s linear infinite }
-.faixa:hover .trilho { animation-play-state: paused }
-.trilho ul { display: flex; padding: 0; margin: 0; list-style: none }
-.trilho li { display: flex; align-items: center; gap: 28px; padding: 9px 28px 9px 0; white-space: nowrap }
-.trilho li::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--marcador) }
-@keyframes letreiro { to { translate: -50% 0 } }
-
 .fixo { position: fixed; inset: 0 0 auto; z-index: 30 }
 .topo {
   position: relative; border-bottom: 1px solid var(--linha);

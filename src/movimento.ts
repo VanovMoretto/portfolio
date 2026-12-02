@@ -170,25 +170,6 @@ export function useMovimento() {
         )
       })
 
-      // inclinação pela velocidade do scroll: as capturas "arrastam" quando a página corre
-      const inclinaveis = BASICO ? [] : gsap.utils.toArray<HTMLElement>('[data-inclina]')
-      if (inclinaveis.length) {
-        const aplicar = inclinaveis.map((el) => gsap.quickSetter(el, 'skewY', 'deg'))
-        const atual = { v: 0 }
-        const solta = () => aplicar.forEach((f) => f(atual.v))
-        ScrollTrigger.create({
-          start: 0,
-          end: 'max',
-          onUpdate: (self) => {
-            const v = gsap.utils.clamp(-6, 6, self.getVelocity() / -320)
-            if (Math.abs(v) > Math.abs(atual.v)) {
-              atual.v = v
-              gsap.to(atual, { v: 0, duration: 0.9, ease: 'power3', overwrite: true, onUpdate: solta })
-            }
-          },
-        })
-      }
-
       // números que contam até o valor
       gsap.utils.toArray<HTMLElement>('[data-contar]').forEach((el) => {
         const fim = Number(el.dataset.contar)

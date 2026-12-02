@@ -23,10 +23,16 @@ export const front: Tech[] = [
   { nome: 'Vite', cor: '#9b5cf6' },
 ]
 
+// sistemas de gestão que ele opera no trabalho (diferencial para vagas de implantação)
+export const sistemas: Tech[] = [
+  { nome: 'TOTVS Hotelaria', cor: '#4f8df5' },
+  { nome: 'Oracle MICROS', cor: '#e0533d' },
+  { nome: 'Bitrix24', cor: '#2fc6f6' },
+]
+
 export const back: Tech[] = [
   { nome: 'Supabase', cor: '#2fb37b' },
   { nome: 'PostgreSQL', cor: '#336791' },
-  { nome: 'Firebase', cor: '#f5a300' },
   { nome: 'Node.js', cor: '#5fa04e' },
 ]
 
@@ -52,16 +58,18 @@ export const ligno = {
 // Diretório de Serviços: só imagens e texto (sem demo nem código, por contrato)
 export const diretorio = {
   tags: ['React', 'TypeScript', 'i18next', 'Vite', 'CSS Modules'],
-  unidades: ['producao', 'aprovado', 'aprovado', 'desenvolvimento'] as Status[],
+  unidades: ['producao', 'producao', 'producao', 'producao'] as Status[],
+  // uma tela de cada hotel, na ordem das unidades (sem telefones nem preços, por contrato)
   telas: [
-    'projetos/diretorio-caxias/app-inicio.webp',
+    'projetos/diretorio/novo-hamburgo.webp',
+    'projetos/diretorio/generation.webp',
     'projetos/diretorio-caxias/app-cafe.webp',
-    'projetos/diretorio-caxias/app-restaurante.webp',
+    'projetos/diretorio/rio-grande.webp',
   ],
   concierge: { status: 'venda' as Status, demo: 'https://digital-concierge-5rj.pages.dev/' },
 }
 
-export type ProjetoId = 'leadManager' | 'totemize' | 'familia' | 'restmenu' | 'coworking'
+export type ProjetoId = 'leadManager' | 'totemize' | 'familia' | 'restmenu'
 
 export type Projeto = {
   id: ProjetoId
@@ -105,13 +113,5 @@ export const projetos: Projeto[] = [
   },
 ]
 
-export const outrosProjetos: Projeto[] = [
-  {
-    id: 'coworking',
-    tags: ['React', 'TypeScript', 'Firebase'],
-    status: 'estudo',
-    repo: gh + 'Coworking',
-    demo: 'https://dutra-coworking.vercel.app',
-    imagem: 'projetos/coworking.webp',
-  },
-]
+// trabalhos menores, sem destaque (hoje nenhum: o Coworking era projeto de estudo e saiu)
+export const outrosProjetos: Projeto[] = []

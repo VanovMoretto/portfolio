@@ -2,26 +2,8 @@ import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import ThemeSwitch from './ThemeSwitch'
 import LanguageSwitch from './LanguageSwitch'
+import TrocaModo from './TrocaModo'
 import s from './Header.module.css'
-
-function Faixa() {
-  const { t } = useTranslation()
-  const itens = t('faixa', { returnObjects: true })
-  // a lista vai duas vezes para o letreiro rodar sem emenda
-  return (
-    <div className={s.faixa}>
-      <div className={s.trilho}>
-        {[0, 1].map((copia) => (
-          <ul key={copia} aria-hidden={copia === 1 || undefined}>
-            {itens.map((x, i) => (
-              <li key={i}>{x}</li>
-            ))}
-          </ul>
-        ))}
-      </div>
-    </div>
-  )
-}
 
 export default function Header() {
   const { t } = useTranslation()
@@ -39,7 +21,6 @@ export default function Header() {
 
   return (
     <div ref={topo} className={s.fixo} data-topo>
-      <Faixa />
       <header className={s.topo}>
         <div className={s.barra}>
           <ThemeSwitch />
@@ -51,6 +32,7 @@ export default function Header() {
             <a href="#servicos">{t('nav.servicos')}</a>
             <a href="#sobre">{t('nav.sobre')}</a>
           </nav>
+          <TrocaModo topo />
           <LanguageSwitch />
           <a className={`botao botao-acao ${s.pedir}`} href="#contato" data-magnetico="0.3">
             {t('nav.contato')}

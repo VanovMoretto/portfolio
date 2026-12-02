@@ -7,6 +7,14 @@
 .links a:hover { text-decoration-thickness: 2.5px }
 .links svg { width: 16px; height: 16px }
 .gancho { font-weight: 600; color: var(--tinta) }
+.privado {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
+  font-size: .875rem; font-weight: 600; color: var(--tinta-2);
+}
+.privado svg { width: 15px; height: 15px; flex: none }
+.caso .privado { color: var(--sobre-campo-2) }
+.rodapeCaso { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px }
+.privadoCaso { margin-top: 6px }
 
 /* ---------- casos grandes (Ligno e Diretório): campo grafite ---------- */
 .caso {
@@ -88,14 +96,19 @@
 }
 .numeros dd { margin: 10px 0 0; color: var(--sobre-campo-2); font-size: .9375rem; max-width: 24ch; text-wrap: pretty }
 
-/* Diretório: três celulares, cada um numa profundidade */
-.telas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 18px); align-items: start }
+/* Diretório: um celular de cada hotel, lado a lado, em alturas alternadas */
+.telas {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); align-items: start;
+  margin-top: clamp(36px, 5vw, 56px);
+}
+.telas figure { margin: 0 }
 .telas img {
-  width: 100%; height: auto; border-radius: 18px; border: 5px solid #111113;
+  width: 100%; height: auto; border-radius: 22px; border: 6px solid #111113;
   box-shadow: 0 26px 44px -22px rgb(0 0 0 / .75);
 }
-.telas > :nth-child(2) { margin-top: 36px }
-.telas > :nth-child(3) { margin-top: 72px }
+.telas > :nth-child(even) { margin-top: 48px }
+.telas figcaption { margin-top: 14px; font-size: .875rem; color: var(--sobre-campo-2); text-align: center }
+.telas figcaption strong { display: block; color: var(--sobre-campo); font-size: .9375rem }
 
 .casoBase {
   display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 48px);
@@ -168,9 +181,9 @@
 @media (max-width: 640px) {
   .caso { border-radius: 20px; margin-inline: -4px }
   .casoBase { grid-template-columns: minmax(0, 1fr) }
-  .telas img { border-width: 3px; border-radius: 12px }
-  .telas > :nth-child(2) { margin-top: 20px }
-  .telas > :nth-child(3) { margin-top: 40px }
+  .telas { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .telas img { border-width: 4px; border-radius: 16px }
+  .telas > :nth-child(even) { margin-top: 28px }
   .cartaoCorpo { border-radius: 20px; padding: 16px 16px 22px }
   .outro { grid-template-columns: minmax(0, 1fr); gap: 14px }
 }

@@ -1,7 +1,7 @@
 const pt = {
   meta: {
     titulo: 'Vanov Moretto | Desenvolvedor full-stack e implantação de software',
-    descricao: 'Vanov Moretto, desenvolvedor full-stack (React, TypeScript, Supabase) que também implanta software: configura, treina equipes e acompanha o uso. Sistemas em produção numa rede de hotéis. Aberto a vagas remotas ou híbridas no RS.',
+    descricao: 'Vanov Moretto, desenvolvedor full-stack (React, TypeScript, Supabase) que também implanta software: configura, treina equipes e acompanha o uso. Sistemas em produção numa rede de hotéis. Aberto a vagas remotas, no Brasil ou no exterior, ou híbridas no RS.',
   },
   nav: { rotulo: 'Navegação principal', projetos: 'Projetos', servicos: 'Como trabalho', sobre: 'Sobre', contato: 'Fale comigo' },
   tema: { rotulo: 'Tema claro', escuro: 'Tema escuro', claro: 'Tema claro' },
@@ -9,25 +9,22 @@ const pt = {
 
   abertura: { papel: 'Desenvolvedor full-stack e implantação de software' },
 
-  faixa: [
-    'Aberto a vagas de desenvolvimento e implantação de software',
-    'Remoto ou híbrido no RS',
-    'React, TypeScript e Supabase',
-    'Português, inglês e espanhol',
-    'Software em produção na rede Swan Hotéis',
-  ],
+  modo: {
+    paraBasico: { pergunta: 'Sem tempo?', acao: 'Veja a versão direta', curto: 'Versão direta' },
+    paraOusado: { pergunta: 'Quer ver mais?', acao: 'Veja a versão completa, com animações', curto: 'Versão completa' },
+  },
 
   hero: {
     titulo: 'Desenvolvo e implanto sistemas que as equipes usam todo dia.',
-    intro: 'Sou Vanov Moretto, desenvolvedor full-stack (React, TypeScript, Supabase). Além de programar, levo o sistema até a rotina: entendo o processo, configuro, treino quem vai usar e acompanho depois. Hoje meus sistemas rodam numa rede de hotéis.',
+    intro: 'Sou Vanov Moretto, desenvolvedor full-stack (React, TypeScript, Supabase). Além de programar, levo o sistema até a rotina: entendo o processo, configuro, treino quem vai usar e acompanho depois. Há mais de dez anos uso sistemas como TOTVS, Oracle MICROS e Bitrix24 do lado de quem opera, e hoje meus sistemas rodam numa rede de hotéis.',
     disponivel: 'Aberto a vagas de desenvolvedor e de implantação',
-    modelo: 'Remoto ou híbrido no RS',
+    modelo: 'Remoto (Brasil e exterior) ou híbrido no RS',
     contato: 'Fale comigo',
     curriculo: 'Currículo (PDF)',
     verProjetos: 'Ver projetos',
     vitrine: 'O Ligno e o Diretório de Serviços, dois sistemas meus',
     prova: [
-      'Guia do hóspede nos cerca de 160 quartos do Swan Novo Hamburgo e contratado para mais 3 hotéis',
+      'Guia do hóspede em produção nos 4 hotéis da rede Swan, a começar pelos 160 quartos do Novo Hamburgo',
       'CRM de eventos usado todo dia por uma equipe comercial',
       'SaaS para marcenarias com 443 testes automáticos',
     ],
@@ -36,7 +33,7 @@ const pt = {
   manifesto: 'Código bom é o que a equipe usa na *segunda de manhã.* Eu desenvolvo, *implanto,* treino quem vai usar e fico por perto até o sistema virar *rotina.*',
 
   stack: {
-    React: ['Ligno', 'Diretório de Serviços', 'Verto', 'Gestão da Família', 'Irius Gastronomia', 'Coworking'],
+    React: ['Ligno', 'Diretório de Serviços', 'Verto', 'Gestão da Família', 'Irius Gastronomia'],
     TypeScript: ['Ligno', 'Diretório de Serviços', 'Verto', 'Gestão da Família', 'Irius Gastronomia', 'Este portfólio'],
     'Tailwind CSS': ['Ligno', 'Verto', 'Gestão da Família'],
     JavaScript: ['Totemize (desktop)', 'Astrolábio (versão 1)'],
@@ -45,8 +42,10 @@ const pt = {
     Vite: ['Todos os projetos desde 2025'],
     Supabase: ['Ligno: multiempresa, login e arquivos', 'Verto: login, arquivos e segurança', 'Gestão da Família: tempo real e notificações', 'Irius: pedidos em tempo real'],
     PostgreSQL: ['Ligno: 22 migrações e 133 testes', 'Verto: regras de negócio em triggers e RLS', 'Gestão da Família', 'Irius Gastronomia'],
-    Firebase: ['Coworking'],
-    'Node.js': ['Totemize: servidor local, FFmpeg e PDF', 'Coworking'],
+    'Node.js': ['Totemize: servidor local, FFmpeg e PDF'],
+    'TOTVS Hotelaria': ['Reservas, check-in, faturamento e auditoria noturna em hotéis'],
+    'Oracle MICROS': ['Pedidos e lançamentos de hóspedes a bordo da Norwegian Cruise Line'],
+    Bitrix24: ['CRM comercial: busca e qualificação de leads'],
   },
 
   projetos: {
@@ -56,6 +55,7 @@ const pt = {
     verOnline: 'Ver online',
     codigo: 'Código',
     ver: 'Ver',
+    privado: 'Código privado',
     captura: 'Captura de tela do {{nome}}',
     status: {
       producao: 'Em produção',
@@ -100,9 +100,10 @@ const pt = {
       entregas: ['Manual de manutenção com imagens', 'Treinamento de 2 horas para a equipe', 'Garantia de 90 dias'],
       concierge: {
         nome: 'Digital Concierge',
-        resumo: 'A mesma ideia como produto para qualquer hotel: um guia pronto, adaptado às cores e às informações de cada um.',
+        resumo: 'A mesma ideia como produto para qualquer hotel: um guia pronto, adaptado às cores e às informações de cada um. Já ganhou versões com a marca de dois hotéis de fora da rede, hoje em avaliação.',
       },
-      telas: 'Telas do Diretório de Serviços do Swan Caxias: início, café da manhã e restaurante',
+      telas: 'Uma tela de cada hotel da rede: Novo Hamburgo, Generation, Caxias e Rio Grande',
+      secoes: ['Início', 'Check-in e check-out', 'Café da manhã', 'Restaurante'],
     },
     itens: {
       leadManager: {
@@ -123,12 +124,7 @@ const pt = {
       restmenu: {
         nome: 'Irius Gastronomia',
         gancho: 'O pedido feito no celular do hóspede aparece na hora na cozinha.',
-        resumo: 'Cardápio digital do restaurante do hotel em 3 idiomas, com pedidos de room service, pagamento por PIX ou cartão e um painel ao vivo para recepção e cozinha. O dono edita pratos e preços sem mexer em código.',
-      },
-      coworking: {
-        nome: 'Coworking',
-        gancho: 'Reserva de salas em poucos cliques.',
-        resumo: 'Login, reservas e aviso por e-mail ao espaço. Modernizado em 2026.',
+        resumo: 'Cardápio digital do restaurante do hotel em 3 idiomas, com pedidos de room service, pagamento por PIX e cartão em fase final de integração e um painel ao vivo para recepção e cozinha. O dono edita pratos e preços sem mexer em código.',
       },
     },
   },
@@ -140,14 +136,19 @@ const pt = {
     lead: 'Do banco de dados ao dia em que a equipe começa a usar: cuido do sistema inteiro e converso com quem vai usar antes de escrever a primeira linha.',
     itens: [
       {
+        t: 'Implantação e treinamento',
+        d: 'Levo o sistema do código à rotina: mapeio o processo com a equipe, configuro cada unidade, treino quem vai usar e escrevo o manual de manutenção.',
+        exemplo: 'No Diretório de Serviços',
+      },
+      {
         t: 'Do banco à interface',
         d: 'Modelo o PostgreSQL com constraints, triggers e Row Level Security, e construo em cima dele a interface em React e TypeScript.',
         exemplo: 'No Verto',
       },
       {
-        t: 'Implantação e treinamento',
-        d: 'Levo o sistema do código à rotina: mapeio o processo com a equipe, configuro cada unidade, treino quem vai usar e escrevo o manual de manutenção.',
-        exemplo: 'No Diretório de Serviços',
+        t: 'Produto SaaS completo',
+        d: 'Várias empresas na mesma instalação, cada uma vendo só os próprios dados, com papéis e permissões no banco, aprovação por link com assinatura, PDFs, notificações e 443 testes automáticos.',
+        exemplo: 'No Ligno',
       },
       {
         t: 'Telas para quem usa todo dia',
@@ -192,7 +193,7 @@ const pt = {
       },
       {
         t: 'Trabalho em três idiomas',
-        d: 'Português nativo, inglês e espanhol fluentes. Foram 3 anos atendendo hóspedes do mundo todo em navios da Norwegian Cruise Line.',
+        d: 'Português nativo, inglês e espanhol fluentes. Foram quase 2 anos atendendo hóspedes do mundo todo em navios da Norwegian Cruise Line.',
       },
     ],
     stackTitulo: 'Ferramentas que uso',
@@ -200,12 +201,13 @@ const pt = {
     nucleo: 'Minha stack',
     dica: 'Passe o mouse ou toque em uma tecnologia',
     legendaFront: 'Interface',
+    legendaSistemas: 'Sistemas que opero',
     legendaBack: 'Dados e servidor',
   },
 
   contato: {
     titulo: 'Vamos conversar?',
-    lead: 'Procuro vagas de desenvolvedor full-stack ou de implantação de software, remotas ou híbridas no Rio Grande do Sul. Respondo rápido, em português, inglês ou espanhol.',
+    lead: 'Procuro vagas de desenvolvedor full-stack ou de implantação de software, remotas (no Brasil ou no exterior) ou híbridas no Rio Grande do Sul. Respondo rápido, em português, inglês ou espanhol.',
     escrever: 'Escrever',
     curriculo: 'Baixar currículo (PDF)',
     whatsappValor: 'Mensagem direta',

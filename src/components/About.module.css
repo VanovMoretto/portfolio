@@ -77,10 +77,51 @@
 /* zoom em vez de scale: reduz também o espaço ocupado */
 @media (max-width: 1180px) { .orbita { zoom: .8 } }
 @media (max-width: 900px) {
-  .topo, .ferramentas { grid-template-columns: minmax(0, 1fr) }
+  .topo, .ferramentas, :global(html:not([data-modo='basic'])) .ferramentas { grid-template-columns: minmax(0, 1fr) }
   .retrato { max-width: 240px; justify-self: start }
   .orbita { zoom: .62 }
 }
 @media (max-width: 560px) { .itens { grid-template-columns: minmax(0, 1fr); gap: 22px } }
 @media (max-width: 420px) { .orbita { zoom: .54 } }
 @media (max-width: 360px) { .orbita { zoom: .48 } .legenda { flex-wrap: wrap; justify-content: center } }
+
+/* ---------- stack em lista (modo ousado) ---------- */
+:global(html:not([data-modo='basic'])) .ferramentas { grid-template-columns: minmax(0, .5fr) minmax(0, 1.5fr); align-items: start }
+.lista { display: grid; gap: clamp(28px, 4vw, 44px) }
+.grupoTitulo {
+  font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2);
+  padding-bottom: 12px; border-bottom: 1px solid var(--linha);
+}
+.grupoStack ul { list-style: none; margin: 0; padding: 0 }
+.linhaStack {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: 8px clamp(16px, 3vw, 40px);
+  padding: clamp(12px, 1.6vw, 18px) 12px; border-bottom: 1px solid var(--linha);
+}
+.linhaStack::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; background: var(--c);
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s var(--suave-saida);
+}
+.nomeTech {
+  display: flex; align-items: center; gap: 14px;
+  font-family: var(--titulo); font-stretch: 112%; font-weight: 800; font-size: clamp(1.5rem, 2.7vw, 2.4rem); white-space: nowrap;
+  line-height: 1.05; letter-spacing: -.025em; transition: translate .6s var(--suave-saida), color .3s;
+}
+.nomeTech::before { content: ''; flex: none; width: .3em; height: .3em; border-radius: 50%; background: var(--c); transition: background-color .3s }
+.usos { color: var(--tinta-2); font-size: .9375rem; text-wrap: pretty; transition: color .3s }
+
+@media (hover: hover) {
+  .linhaStack:hover::before { transform: scaleX(1) }
+  .linhaStack:hover .nomeTech { translate: 10px 0; color: var(--sobre-c) }
+  .linhaStack:hover .nomeTech::before { background: var(--sobre-c) }
+  .linhaStack:hover .usos { color: var(--sobre-c) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .linhaStack::before, .nomeTech { transition: none }
+}
+@media (max-width: 640px) {
+  .linhaStack { grid-template-columns: minmax(0, 1fr); padding-inline: 4px }
+}
+
+.sistemasLinha { margin-top: 14px; text-align: center; color: var(--tinta-2); font-size: .9375rem; text-wrap: balance }
+.sistemasLinha strong { color: var(--tinta); font-weight: 600 }

@@ -4,6 +4,7 @@ import Titulo from './Titulo'
 import { perfil } from '../data'
 import { BASICO, EASE, gsap, MOUSE, MOVIMENTO, quandoAberto, useGSAP } from '../movimento'
 import Seta from './Seta'
+import TrocaModo from './TrocaModo'
 import s from './Hero.module.css'
 
 export default function Hero() {
@@ -50,11 +51,13 @@ export default function Hero() {
           const rx = gsap.quickTo('[data-i="palco"]', 'rotationX', { duration: 0.9, ease: 'power3' })
           const ry = gsap.quickTo('[data-i="palco"]', 'rotationY', { duration: 0.9, ease: 'power3' })
           // a luz atrás do título só existe no modo ousado
-          const luz = raiz.current!.querySelector('[data-i="luz"]')
-          const caixa = raiz.current!.getBoundingClientRect()
+          // a luz é posicionada dentro da seção (que é centralizada), então a conta usa a seção
+          const luz = raiz.current!.querySelector<HTMLElement>('[data-i="luz"]')
+          const secao = () => (luz?.parentElement ?? raiz.current!).getBoundingClientRect()
+          const caixa = secao()
           if (luz) gsap.set(luz, { x: caixa.width * 0.62, y: caixa.height * 0.42 })
-          const lx = luz ? gsap.quickTo(luz, 'x', { duration: 1.6, ease: 'power3' }) : () => {}
-          const ly = luz ? gsap.quickTo(luz, 'y', { duration: 1.6, ease: 'power3' }) : () => {}
+          const lx = luz ? gsap.quickTo(luz, 'x', { duration: 0.7, ease: 'power3' }) : () => {}
+          const ly = luz ? gsap.quickTo(luz, 'y', { duration: 0.7, ease: 'power3' }) : () => {}
           const cx = gsap.quickTo('[data-i="celular"]', 'x', { duration: 1.1, ease: 'power3' })
           const cy = gsap.quickTo('[data-i="celular"]', 'y', { duration: 1.1, ease: 'power3' })
           const mover = (e: PointerEvent) => {
@@ -64,7 +67,7 @@ export default function Hero() {
             ry(px * 13)
             cx(px * -26)
             cy(py * -20)
-            const r = el.getBoundingClientRect()
+            const r = secao()
             lx(e.clientX - r.left)
             ly(e.clientY - r.top)
           }
@@ -106,6 +109,11 @@ export default function Hero() {
             <a className={s.ver} href="#projetos">
               {t('hero.verProjetos')}
             </a>
+          </div>
+
+          {/* a outra versão do portfólio: a direta para quem tem pressa, a completa para quem quer ver mais */}
+          <div data-i="sobe">
+            <TrocaModo />
           </div>
         </div>
 

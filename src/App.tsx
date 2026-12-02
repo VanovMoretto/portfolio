@@ -11,6 +11,7 @@ import About from './components/About'
 import Contato from './components/Contato'
 import Social from './components/Social'
 import Cursor from './components/Cursor'
+import TrocaModo from './components/TrocaModo'
 import { perfil } from './data'
 import { BASICO, ScrollTrigger, Suave, useMovimento } from './movimento'
 
@@ -43,6 +44,7 @@ export default function App() {
           </main>
           <footer className="rodape">
             <p>{t('rodape', { ano: new Date().getFullYear(), nome: perfil.nome })}</p>
+            <TrocaModo compacto />
             <Social pequeno />
           </footer>
         </div>

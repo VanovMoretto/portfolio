@@ -3,7 +3,7 @@ import type { Mensagens } from './pt'
 const es: Mensagens = {
   meta: {
     titulo: 'Vanov Moretto | Desarrollador full-stack e implementación de software',
-    descricao: 'Vanov Moretto, desarrollador full-stack (React, TypeScript, Supabase) que también implementa software: configuración, capacitación de equipos y seguimiento. Sistemas en producción en una red de hoteles. Abierto a puestos remotos o híbridos en Rio Grande do Sul, Brasil.',
+    descricao: 'Vanov Moretto, desarrollador full-stack (React, TypeScript, Supabase) que también implementa software: configuración, capacitación de equipos y seguimiento. Sistemas en producción en una red de hoteles. Abierto a puestos remotos, también internacionales, o híbridos en Rio Grande do Sul, Brasil.',
   },
   nav: { rotulo: 'Navegación principal', projetos: 'Proyectos', servicos: 'Cómo trabajo', sobre: 'Sobre mí', contato: 'Hablemos' },
   tema: { rotulo: 'Tema claro', escuro: 'Tema oscuro', claro: 'Tema claro' },
@@ -11,25 +11,22 @@ const es: Mensagens = {
 
   abertura: { papel: 'Desarrollador full-stack e implementación de software' },
 
-  faixa: [
-    'Abierto a puestos de desarrollo e implementación',
-    'Remoto o híbrido en el sur de Brasil',
-    'React, TypeScript y Supabase',
-    'Portugués, inglés y español',
-    'Software en producción en la red Swan Hotéis',
-  ],
+  modo: {
+    paraBasico: { pergunta: '¿Sin tiempo?', acao: 'Mira la versión directa', curto: 'Versión directa' },
+    paraOusado: { pergunta: '¿Quieres ver más?', acao: 'Mira la versión completa, con animaciones', curto: 'Versión completa' },
+  },
 
   hero: {
     titulo: 'Desarrollo e implemento sistemas que los equipos usan todos los días.',
-    intro: 'Soy Vanov Moretto, desarrollador full-stack (React, TypeScript, Supabase). Además de programar, llevo el sistema a la rutina: entiendo el proceso, lo configuro, capacito a quien lo usa y hago el seguimiento. Hoy mis sistemas funcionan en una red de hoteles.',
+    intro: 'Soy Vanov Moretto, desarrollador full-stack (React, TypeScript, Supabase). Además de programar, llevo el sistema a la rutina: entiendo el proceso, lo configuro, capacito a quien lo usa y hago el seguimiento. Hace más de diez años uso sistemas como TOTVS, Oracle MICROS y Bitrix24 del lado de quien opera, y hoy mis sistemas funcionan en una red de hoteles.',
     disponivel: 'Abierto a puestos de desarrollo e implementación',
-    modelo: 'Remoto o híbrido en Rio Grande do Sul',
+    modelo: 'Remoto, abierto a puestos internacionales',
     contato: 'Hablemos',
     curriculo: 'Currículum (PDF)',
     verProjetos: 'Ver proyectos',
     vitrine: 'Ligno y Diretório de Serviços, dos de mis sistemas',
     prova: [
-      'Guía del huésped en unas 160 habitaciones del Swan Novo Hamburgo y contratada para 3 hoteles más',
+      'Guía del huésped en producción en los 4 hoteles de la red Swan, empezando por las 160 habitaciones de Novo Hamburgo',
       'CRM de eventos usado todos los días por un equipo comercial',
       'SaaS para carpinterías con 443 pruebas automáticas',
     ],
@@ -38,7 +35,7 @@ const es: Mensagens = {
   manifesto: 'El buen código es el que el equipo usa el *lunes por la mañana.* Lo desarrollo, lo *implemento,* capacito a quien lo usa y me quedo cerca hasta que se vuelve *rutina.*',
 
   stack: {
-    React: ['Ligno', 'Diretório de Serviços', 'Verto', 'Gestão da Família', 'Irius Gastronomia', 'Coworking'],
+    React: ['Ligno', 'Diretório de Serviços', 'Verto', 'Gestão da Família', 'Irius Gastronomia'],
     TypeScript: ['Ligno', 'Diretório de Serviços', 'Verto', 'Gestão da Família', 'Irius Gastronomia', 'Este portafolio'],
     'Tailwind CSS': ['Ligno', 'Verto', 'Gestão da Família'],
     JavaScript: ['Totemize (escritorio)', 'Astrolábio (versión 1)'],
@@ -47,8 +44,10 @@ const es: Mensagens = {
     Vite: ['Todos los proyectos desde 2025'],
     Supabase: ['Ligno: multiempresa, login y archivos', 'Verto: login, archivos y seguridad', 'Gestão da Família: tiempo real y notificaciones', 'Irius: pedidos en tiempo real'],
     PostgreSQL: ['Ligno: 22 migraciones y 133 pruebas', 'Verto: reglas de negocio en triggers y RLS', 'Gestão da Família', 'Irius Gastronomia'],
-    Firebase: ['Coworking'],
-    'Node.js': ['Totemize: servidor local, FFmpeg y PDF', 'Coworking'],
+    'Node.js': ['Totemize: servidor local, FFmpeg y PDF'],
+    'TOTVS Hotelaria': ['Reservas, check-in, facturación y auditoría nocturna en hoteles'],
+    'Oracle MICROS': ['Pedidos y cargos de huéspedes a bordo de Norwegian Cruise Line'],
+    Bitrix24: ['CRM comercial: búsqueda y calificación de leads'],
   },
 
   projetos: {
@@ -58,6 +57,7 @@ const es: Mensagens = {
     verOnline: 'Ver en línea',
     codigo: 'Código',
     ver: 'Ver',
+    privado: 'Código privado',
     captura: 'Captura de pantalla de {{nome}}',
     status: {
       producao: 'En producción',
@@ -102,9 +102,10 @@ const es: Mensagens = {
       entregas: ['Manual de mantenimiento con imágenes', 'Capacitación de 2 horas para el equipo', 'Garantía de 90 días'],
       concierge: {
         nome: 'Digital Concierge',
-        resumo: 'La misma idea como producto para cualquier hotel: una guía lista, adaptada a los colores y la información de cada uno.',
+        resumo: 'La misma idea como producto para cualquier hotel: una guía lista, adaptada a los colores y la información de cada uno. Dos hoteles fuera de la red evalúan hoy versiones con su propia marca.',
       },
-      telas: 'Pantallas del Diretório de Serviços del Swan Caxias: inicio, desayuno y restaurante',
+      telas: 'Una pantalla de cada hotel de la red: Novo Hamburgo, Generation, Caxias y Rio Grande',
+      secoes: ['Inicio', 'Check-in y check-out', 'Desayuno', 'Restaurante'],
     },
     itens: {
       leadManager: {
@@ -125,12 +126,7 @@ const es: Mensagens = {
       restmenu: {
         nome: 'Irius Gastronomia',
         gancho: 'El pedido que el huésped hace en el celular aparece al instante en la cocina.',
-        resumo: 'Menú digital del restaurante del hotel en 3 idiomas, con pedidos de room service, pago con PIX o tarjeta y un panel en vivo para recepción y cocina. El dueño edita platos y precios sin tocar código.',
-      },
-      coworking: {
-        nome: 'Coworking',
-        gancho: 'Reservar una sala en pocos clics.',
-        resumo: 'Login, reservas y aviso por e-mail al espacio. Modernizado en 2026.',
+        resumo: 'Menú digital del restaurante del hotel en 3 idiomas, con pedidos de room service, pago con PIX y tarjeta en fase final de integración y un panel en vivo para recepción y cocina. El dueño edita platos y precios sin tocar código.',
       },
     },
   },
@@ -142,14 +138,19 @@ const es: Mensagens = {
     lead: 'De la base de datos al día en que el equipo empieza a usarlo: me encargo de todo el sistema y hablo con quien lo va a usar antes de escribir la primera línea.',
     itens: [
       {
+        t: 'Implementación y capacitación',
+        d: 'Llevo el sistema del código a la rutina: mapeo el proceso con el equipo, configuro cada unidad, capacito a quien lo usa y escribo el manual de mantenimiento.',
+        exemplo: 'En el Diretório de Serviços',
+      },
+      {
         t: 'De la base a la interfaz',
         d: 'Modelo PostgreSQL con constraints, triggers y Row Level Security, y construyo encima la interfaz en React y TypeScript.',
         exemplo: 'En el Verto',
       },
       {
-        t: 'Implementación y capacitación',
-        d: 'Llevo el sistema del código a la rutina: mapeo el proceso con el equipo, configuro cada unidad, capacito a quien lo usa y escribo el manual de mantenimiento.',
-        exemplo: 'En el Diretório de Serviços',
+        t: 'Un producto SaaS completo',
+        d: 'Varias empresas en la misma instalación, cada una viendo solo sus datos, con roles y permisos en la base, aprobación por enlace con firma, PDFs, notificaciones y 443 pruebas automáticas.',
+        exemplo: 'En Ligno',
       },
       {
         t: 'Pantallas para el uso diario',
@@ -194,7 +195,7 @@ const es: Mensagens = {
       },
       {
         t: 'Trabajo en tres idiomas',
-        d: 'Portugués nativo, inglés y español fluidos. Pasé 3 años atendiendo a huéspedes de todo el mundo en los barcos de Norwegian Cruise Line.',
+        d: 'Portugués nativo, inglés y español fluidos. Pasé casi 2 años atendiendo a huéspedes de todo el mundo en los barcos de Norwegian Cruise Line.',
       },
     ],
     stackTitulo: 'Herramientas que uso',
@@ -202,12 +203,13 @@ const es: Mensagens = {
     nucleo: 'Mi stack',
     dica: 'Pasa el mouse o toca una tecnología',
     legendaFront: 'Interfaz',
+    legendaSistemas: 'Sistemas que opero',
     legendaBack: 'Datos y servidor',
   },
 
   contato: {
     titulo: '¿Hablamos?',
-    lead: 'Busco puestos de desarrollador full-stack o de implementación de software, remotos o híbridos en Rio Grande do Sul, Brasil. Respondo rápido, en español, portugués o inglés.',
+    lead: 'Busco puestos remotos de desarrollador full-stack o de implementación de software, también internacionales. Respondo rápido, en español, portugués o inglés.',
     escrever: 'Escribir',
     curriculo: 'Descargar currículum (PDF)',
     whatsappValor: 'Mensaje directo',
