@@ -18,7 +18,7 @@ const en: Mensagens = {
 
   hero: {
     titulo: 'I build and roll out software teams use every day.',
-    intro: "I'm Vanov Moretto, a full-stack developer (React, TypeScript, Supabase). Beyond coding, I take the system into the daily routine: I map the process, configure it, train the people who use it and follow up afterwards. For over ten years I've used business systems like TOTVS, Oracle MICROS and Bitrix24 on the operations side, and today my systems run at a hotel chain.",
+    intro: "I'm Vanov Moretto, a full-stack developer (React, TypeScript, Supabase). Beyond coding, I take the system into the daily routine: I map the process, configure it, train the people who use it and follow up afterwards. For over ten years I've used business systems like TOTVS, RD Station, Oracle MICROS and Bitrix24 on the operations side, and today my systems run at a hotel chain.",
     disponivel: 'Open to developer and implementation roles',
     modelo: 'Remote, open to international roles',
     contato: 'Get in touch',
@@ -46,6 +46,7 @@ const en: Mensagens = {
     PostgreSQL: ['Ligno: 22 migrations and 133 tests', 'Verto: business rules in triggers and RLS', 'Gestão da Família', 'Irius Gastronomia'],
     'Node.js': ['Totemize: local server, FFmpeg and PDF'],
     'TOTVS Hotelaria': ['Reservations, check-in, billing and night audit at hotels'],
+    'RD Station': ["Leads from the hotel's promotional campaigns, dashboards and sales management, alongside Verto"],
     'Oracle MICROS': ['Orders and guest charges aboard Norwegian Cruise Line'],
     Bitrix24: ['Sales CRM: lead sourcing and qualification'],
   },
@@ -191,7 +192,7 @@ const en: Mensagens = {
       },
       {
         t: 'I know the user side',
-        d: "For over ten years I've used business systems at work, such as TOTVS Hotelaria, Oracle MICROS and Bitrix24 CRM. I know where users get stuck and how to explain it.",
+        d: "For over ten years I've used business systems at work, such as TOTVS Hotelaria, RD Station, Oracle MICROS and Bitrix24 CRM. I know where users get stuck and how to explain it.",
       },
       {
         t: 'I work in three languages',

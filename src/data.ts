@@ -26,6 +26,7 @@ export const front: Tech[] = [
 // sistemas de gestão que ele opera no trabalho (diferencial para vagas de implantação)
 export const sistemas: Tech[] = [
   { nome: 'TOTVS Hotelaria', cor: '#4f8df5' },
+  { nome: 'RD Station', cor: '#19b8a6' },
   { nome: 'Oracle MICROS', cor: '#e0533d' },
   { nome: 'Bitrix24', cor: '#2fc6f6' },
 ]

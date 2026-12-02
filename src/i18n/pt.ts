@@ -16,7 +16,7 @@ const pt = {
 
   hero: {
     titulo: 'Desenvolvo e implanto sistemas que as equipes usam todo dia.',
-    intro: 'Sou Vanov Moretto, desenvolvedor full-stack (React, TypeScript, Supabase). Além de programar, levo o sistema até a rotina: entendo o processo, configuro, treino quem vai usar e acompanho depois. Há mais de dez anos uso sistemas como TOTVS, Oracle MICROS e Bitrix24 do lado de quem opera, e hoje meus sistemas rodam numa rede de hotéis.',
+    intro: 'Sou Vanov Moretto, desenvolvedor full-stack (React, TypeScript, Supabase). Além de programar, levo o sistema até a rotina: entendo o processo, configuro, treino quem vai usar e acompanho depois. Há mais de dez anos uso sistemas como TOTVS, RD Station, Oracle MICROS e Bitrix24 do lado de quem opera, e hoje meus sistemas rodam numa rede de hotéis.',
     disponivel: 'Aberto a vagas de desenvolvedor e de implantação',
     modelo: 'Remoto (Brasil e exterior) ou híbrido no RS',
     contato: 'Fale comigo',
@@ -44,6 +44,7 @@ const pt = {
     PostgreSQL: ['Ligno: 22 migrações e 133 testes', 'Verto: regras de negócio em triggers e RLS', 'Gestão da Família', 'Irius Gastronomia'],
     'Node.js': ['Totemize: servidor local, FFmpeg e PDF'],
     'TOTVS Hotelaria': ['Reservas, check-in, faturamento e auditoria noturna em hotéis'],
+    'RD Station': ['Leads das campanhas promocionais do hotel, painéis e gestão de vendas, junto com o Verto'],
     'Oracle MICROS': ['Pedidos e lançamentos de hóspedes a bordo da Norwegian Cruise Line'],
     Bitrix24: ['CRM comercial: busca e qualificação de leads'],
   },
@@ -189,7 +190,7 @@ const pt = {
       },
       {
         t: 'Conheço o lado de quem usa',
-        d: 'Há mais de dez anos uso sistemas de gestão no trabalho, como TOTVS Hotelaria, Oracle MICROS e o CRM Bitrix24. Sei onde o usuário trava e como explicar.',
+        d: 'Há mais de dez anos uso sistemas de gestão no trabalho, como TOTVS Hotelaria, RD Station, Oracle MICROS e o CRM Bitrix24. Sei onde o usuário trava e como explicar.',
       },
       {
         t: 'Trabalho em três idiomas',

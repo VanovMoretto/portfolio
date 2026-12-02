@@ -18,7 +18,7 @@ const es: Mensagens = {
 
   hero: {
     titulo: 'Desarrollo e implemento sistemas que los equipos usan todos los días.',
-    intro: 'Soy Vanov Moretto, desarrollador full-stack (React, TypeScript, Supabase). Además de programar, llevo el sistema a la rutina: entiendo el proceso, lo configuro, capacito a quien lo usa y hago el seguimiento. Hace más de diez años uso sistemas como TOTVS, Oracle MICROS y Bitrix24 del lado de quien opera, y hoy mis sistemas funcionan en una red de hoteles.',
+    intro: 'Soy Vanov Moretto, desarrollador full-stack (React, TypeScript, Supabase). Además de programar, llevo el sistema a la rutina: entiendo el proceso, lo configuro, capacito a quien lo usa y hago el seguimiento. Hace más de diez años uso sistemas como TOTVS, RD Station, Oracle MICROS y Bitrix24 del lado de quien opera, y hoy mis sistemas funcionan en una red de hoteles.',
     disponivel: 'Abierto a puestos de desarrollo e implementación',
     modelo: 'Remoto, abierto a puestos internacionales',
     contato: 'Hablemos',
@@ -46,6 +46,7 @@ const es: Mensagens = {
     PostgreSQL: ['Ligno: 22 migraciones y 133 pruebas', 'Verto: reglas de negocio en triggers y RLS', 'Gestão da Família', 'Irius Gastronomia'],
     'Node.js': ['Totemize: servidor local, FFmpeg y PDF'],
     'TOTVS Hotelaria': ['Reservas, check-in, facturación y auditoría nocturna en hoteles'],
+    'RD Station': ['Leads de las campañas promocionales del hotel, paneles y gestión de ventas, junto al Verto'],
     'Oracle MICROS': ['Pedidos y cargos de huéspedes a bordo de Norwegian Cruise Line'],
     Bitrix24: ['CRM comercial: búsqueda y calificación de leads'],
   },
@@ -191,7 +192,7 @@ const es: Mensagens = {
       },
       {
         t: 'Conozco el lado de quien lo usa',
-        d: 'Hace más de diez años uso sistemas de gestión en el trabajo, como TOTVS Hotelaria, Oracle MICROS y el CRM Bitrix24. Sé dónde se traba el usuario y cómo explicarlo.',
+        d: 'Hace más de diez años uso sistemas de gestión en el trabajo, como TOTVS Hotelaria, RD Station, Oracle MICROS y el CRM Bitrix24. Sé dónde se traba el usuario y cómo explicarlo.',
       },
       {
         t: 'Trabajo en tres idiomas',
