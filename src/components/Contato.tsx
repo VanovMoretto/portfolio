@@ -2,7 +2,7 @@ import { useRef, type ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
 import { linkWhatsApp, perfil } from '../data'
 import { Email, Github, Linkedin, WhatsApp } from './Social'
-import { gsap, MOVIMENTO, useGSAP } from '../movimento'
+import { BASICO, gsap, MOVIMENTO, useGSAP } from '../movimento'
 import Seta from './Seta'
 import Titulo from './Titulo'
 import s from './Contato.module.css'
@@ -19,10 +19,24 @@ export default function Contato() {
     () => {
       const mm = gsap.matchMedia()
       mm.add(MOVIMENTO, () => {
+        // o e-mail corre gigante (só no modo ousado); com o mouse em cima, desacelera
+        const faixa = raiz.current!.querySelector<HTMLElement>('[data-gigante]')
+        const giro = faixa ? gsap.to('[data-gira]', { xPercent: -50, duration: 26, ease: 'none', repeat: -1 }) : null
+        const devagar = () => giro && gsap.to(giro, { timeScale: 0.25, duration: 0.6 })
+        const normal = () => giro && gsap.to(giro, { timeScale: 1, duration: 0.6 })
+        faixa?.addEventListener('pointerenter', devagar)
+        faixa?.addEventListener('pointerleave', normal)
         gsap.from('[data-convite]', {
-          scale: 0.72, yPercent: 30, transformOrigin: '0% 100%', ease: 'none',
+          scale: 0.72,
+          yPercent: 30,
+          transformOrigin: '0% 100%',
+          ease: 'none',
           scrollTrigger: { trigger: raiz.current, start: 'top bottom', end: 'top 30%', scrub: true },
         })
+        return () => {
+          faixa?.removeEventListener('pointerenter', devagar)
+          faixa?.removeEventListener('pointerleave', normal)
+        }
       })
       return () => mm.revert()
     },
@@ -50,6 +64,26 @@ export default function Contato() {
 
   return (
     <section id="contato" className={s.faixa} ref={raiz}>
+      {!BASICO && (
+        <a
+          className={s.gigante}
+          href={`mailto:${email}?subject=${encodeURIComponent(t('contato.assunto'))}`}
+          data-gigante
+          data-cursor={t('contato.escrever')}
+          aria-label={`${t('contato.escrever')}: ${email}`}
+        >
+          <span className={s.gira} data-gira aria-hidden="true">
+            {[0, 1].map((c) => (
+              <span key={c}>
+                {email}
+                <i />
+                {email}
+                <i />
+              </span>
+            ))}
+          </span>
+        </a>
+      )}
       <div className={`secao ${s.grade}`}>
         <div className={s.chamada}>
           <div data-convite>

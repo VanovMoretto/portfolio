@@ -9,6 +9,8 @@ const en: Mensagens = {
   tema: { rotulo: 'Light theme', escuro: 'Dark theme', claro: 'Light theme' },
   idioma: { rotulo: 'Language', escolher: 'Choose language' },
 
+  abertura: { papel: 'Full-stack developer and software implementation' },
+
   faixa: [
     'Open to developer and implementation roles',
     'Remote, or hybrid in southern Brazil',
@@ -32,6 +34,8 @@ const en: Mensagens = {
       'SaaS for woodworking shops with 443 automated tests',
     ],
   },
+
+  manifesto: 'Good code is the code a team uses on *Monday morning.* I build it, *roll it out,* train the people who use it and stay close until it becomes *routine.*',
 
   stack: {
     React: ['Ligno', 'Diretório de Serviços', 'Verto', 'Gestão da Família', 'Irius Gastronomia', 'Coworking'],
@@ -73,6 +77,12 @@ const en: Mensagens = {
       resumo: "Subscription SaaS for small woodworking shops, where each shop sees only its own data. Quotes pull the supplier's sheet and hardware prices, with a warning when a price is old, and the client approves through a link, signing with a finger. Approval becomes a project with installments, contract, production, delivery with a signed handover and after-sales.",
       comoFunciona: 'Every security rule lives in the database: the installer uses the same app and never sees a price. Money operations run in a single Postgres transaction and are checked by tests.',
       numeros: ['automated tests of the business rules', 'database tests on a throwaway Postgres', 'versioned database migrations', 'roles with permissions in the database itself'],
+      passos: [
+        { t: "Quotes with the supplier's price", d: 'Sheets, edge banding and hardware come from the supplier catalog, with a warning when a price is over 30 days old.' },
+        { t: 'One link on WhatsApp', d: 'The client opens the quote on the phone, with nothing to download and no account to create.' },
+        { t: 'Approved with a finger', d: 'They sign on the screen and the quote becomes a project right away, with installments set up.' },
+        { t: 'Nothing goes unpaid', d: 'Overdue, due today and coming up, with PDF receipts and a polite WhatsApp reminder.' },
+      ],
       telas: 'Ligno screens on desktop and phone: quotes, receivables and home',
       ficticio: 'Images from the demo mode, with fictional data.',
     },
@@ -198,6 +208,7 @@ const en: Mensagens = {
   contato: {
     titulo: "Let's talk?",
     lead: "I'm looking for full-stack developer or software implementation roles, remote or hybrid in Rio Grande do Sul, Brazil. I reply quickly, in English, Portuguese or Spanish.",
+    escrever: 'Write',
     curriculo: 'Download résumé (PDF)',
     whatsappValor: 'Direct message',
     endereco: 'hello@vanovmoretto.com',

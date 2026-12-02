@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { gsap, MOUSE, MOVIMENTO, useGSAP } from '../movimento'
+import { BASICO, gsap, MOUSE, MOVIMENTO, useGSAP } from '../movimento'
 import s from './Cursor.module.css'
 
 /* Anel que segue o mouse. Cresce sobre links e vira um "Ver" sobre as capturas.
@@ -8,6 +8,7 @@ import s from './Cursor.module.css'
 export default function Cursor() {
   const { t } = useTranslation()
   const anel = useRef<HTMLDivElement>(null)
+  const rotulo = useRef<HTMLSpanElement>(null)
 
   useGSAP(() => {
     const mm = gsap.matchMedia()
@@ -23,11 +24,16 @@ export default function Cursor() {
         x(e.clientX)
         y(e.clientY)
         const alvo = e.target as Element
-        const novo = alvo.closest('[data-cursor="ver"]') ? 'ver' : alvo.closest('a, button, [role="button"], [tabindex="0"]') ? 'link' : ''
-        if (novo !== estado) {
+        const comRotulo = alvo.closest<HTMLElement>('[data-cursor]')
+        const novo = comRotulo ? 'ver' : alvo.closest('a, button, [role="button"], [tabindex="0"], input, textarea') ? 'link' : ''
+        const texto = comRotulo ? (comRotulo.dataset.cursor === 'ver' ? t('projetos.ver') : comRotulo.dataset.cursor!) : ''
+        if (novo !== estado || (novo === 'ver' && rotulo.current!.textContent !== texto)) {
           estado = novo
           el.dataset.estado = novo
-          gsap.to(el, { scale: novo === 'ver' ? 2.6 : novo === 'link' ? 1.7 : 1, duration: 0.5, ease: 'power3' })
+          rotulo.current!.textContent = texto
+          // modo básico: anel contornado que cresce pouco; modo ousado: ponto que inverte as cores
+          const escala = BASICO ? { ver: 2.6, link: 1.7 } : { ver: 6, link: 3.4 }
+          gsap.to(el, { scale: novo === 'ver' ? escala.ver : novo === 'link' ? escala.link : 1, duration: 0.55, ease: 'power3' })
         }
       }
       const entrar = () => gsap.to(el, { autoAlpha: 1, duration: 0.3 })
@@ -48,7 +54,7 @@ export default function Cursor() {
 
   return (
     <div ref={anel} className={s.anel} aria-hidden="true">
-      <span>{t('projetos.ver')}</span>
+      <span ref={rotulo} />
     </div>
   )
 }

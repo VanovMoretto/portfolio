@@ -2,6 +2,8 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import Header from './components/Header'
 import Hero from './components/Hero'
+import Manifesto from './components/Manifesto'
+import Abertura from './components/Abertura'
 import Projects from './components/Projects'
 import Letreiro from './components/Letreiro'
 import Services from './components/Services'
@@ -10,7 +12,7 @@ import Contato from './components/Contato'
 import Social from './components/Social'
 import Cursor from './components/Cursor'
 import { perfil } from './data'
-import { ScrollTrigger, Suave, useMovimento } from './movimento'
+import { BASICO, ScrollTrigger, Suave, useMovimento } from './movimento'
 
 export default function App() {
   const { t, i18n } = useTranslation()
@@ -24,6 +26,7 @@ export default function App() {
 
   return (
     <>
+      <Abertura />
       <Header />
       <Cursor />
       <div id="suave">
@@ -31,6 +34,7 @@ export default function App() {
           <Suave />
           <main id="topo">
             <Hero />
+            {!BASICO && <Manifesto />}
             <Projects />
             <Letreiro />
             <Services />

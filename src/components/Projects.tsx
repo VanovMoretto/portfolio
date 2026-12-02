@@ -2,11 +2,114 @@ import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import Titulo from './Titulo'
 import { diretorio, ligno, outrosProjetos, projetos, type Projeto } from '../data'
-import { alturaTopo, gsap, LARGO, MOVIMENTO, ScrollTrigger, useGSAP } from '../movimento'
+import { alturaTopo, BASICO, gsap, LARGO, MOVIMENTO, ScrollTrigger, useGSAP } from '../movimento'
 import Seta from './Seta'
 import s from './Projects.module.css'
 
 function Ligno() {
+  const { t } = useTranslation()
+  const numeros = t('projetos.ligno.numeros', { returnObjects: true })
+  const passos = t('projetos.ligno.passos', { returnObjects: true })
+  const historia = useRef<HTMLDivElement>(null)
+
+  // a história do orçamento em cenas: a seção fica presa, os passos acendem e as telas trocam no celular
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia()
+      mm.add(`${MOVIMENTO} and ${LARGO}`, () => {
+        const el = historia.current!
+        el.classList.add(s.viva)
+        const telas = gsap.utils.toArray<HTMLElement>('[data-tela]')
+        const itens = gsap.utils.toArray<HTMLElement>('[data-passo]')
+        gsap.set(telas.slice(1), { yPercent: 104 })
+        gsap.set(itens.slice(1), { opacity: 0.3 })
+
+        const tl = gsap.timeline({
+          defaults: { ease: 'power2.inOut', duration: 1 },
+          scrollTrigger: {
+            trigger: el,
+            start: () => `top ${alturaTopo() + 32}px`,
+            end: () => `+=${(telas.length - 1) * 85}%`,
+            pin: true,
+            scrub: 0.6,
+            invalidateOnRefresh: true,
+          },
+        })
+        tl.fromTo('[data-fio]', { scaleY: 0 }, { scaleY: 1, ease: 'none', duration: telas.length - 1 }, 0)
+        telas.slice(1).forEach((tela, i) => {
+          tl.to(tela, { yPercent: 0 }, i)
+            .to(telas[i], { scale: 0.88, opacity: 0.35 }, i)
+            .to(itens[i], { opacity: 0.3 }, i)
+            .to(itens[i + 1], { opacity: 1 }, i)
+            .to('[data-celular]', { rotationY: i % 2 ? -10 : 10, rotationZ: i % 2 ? 2 : -2 }, i)
+        })
+        tl.to('[data-celular]', { rotationY: 0, rotationZ: 0, duration: 0.5 })
+        return () => el.classList.remove(s.viva)
+      })
+      return () => mm.revert()
+    },
+    { scope: historia },
+  )
+
+  return (
+    <article className={`${s.caso} ${s.ligno}`} data-revela="cortina">
+      <div className={s.casoTopo}>
+        <div className={s.casoTexto} data-revela="grupo">
+          <span className="status" data-s={ligno.status}>
+            {t(`projetos.status.${ligno.status}`)}
+          </span>
+          <Titulo como="h3" className={s.casoNome} texto={t('projetos.ligno.nome')} />
+          <p className={s.casoGancho}>{t('projetos.ligno.gancho')}</p>
+        </div>
+        <div className={s.casoTexto} data-revela="grupo">
+          <p>{t('projetos.ligno.resumo')}</p>
+          <p>{t('projetos.ligno.comoFunciona')}</p>
+        </div>
+      </div>
+
+      <div ref={historia} className={s.historia}>
+        <div className={s.passosCaixa}>
+          <span className={s.trilho} aria-hidden="true">
+            <span data-fio />
+          </span>
+          <ol className={s.passos}>
+            {passos.map((p, i) => (
+              <li key={i} data-passo>
+                <h4>{p.t}</h4>
+                <p>{p.d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className={s.palcoLigno}>
+          <div className={s.celularLigno} data-celular role="img" aria-label={t('projetos.ligno.telas')}>
+            {ligno.telas.map((src) => (
+              <img key={src} src={src} alt="" width={780} height={1688} loading="lazy" data-tela />
+            ))}
+          </div>
+          <p className={s.ficticio}>{t('projetos.ligno.ficticio')}</p>
+        </div>
+      </div>
+
+      <dl className={s.numeros} data-revela="grupo">
+        {numeros.map((d, i) => (
+          <div key={i}>
+            <dt data-contar={ligno.numeros[i]}>{ligno.numeros[i]}</dt>
+            <dd>{d}</dd>
+          </div>
+        ))}
+      </dl>
+      <ul className="tags" data-revela="subir">
+        {ligno.tags.map((tag) => (
+          <li key={tag}>{tag}</li>
+        ))}
+      </ul>
+    </article>
+  )
+}
+
+// modo básico: o Ligno num quadro só, com a imagem composta (computador + celulares)
+function LignoBasico() {
   const { t } = useTranslation()
   const numeros = t('projetos.ligno.numeros', { returnObjects: true })
 
@@ -67,7 +170,7 @@ function Diretorio() {
         </div>
         <div className={s.telas} role="img" aria-label={t('projetos.diretorio.telas')}>
           {diretorio.telas.map((src, i) => (
-            <div key={src} data-paralaxe={4 + i * 7}>
+            <div key={src} data-paralaxe={4 + i * 7} data-inclina>
               <img src={src} alt="" width={780} height={1688} loading="lazy" />
             </div>
           ))}
@@ -180,7 +283,7 @@ function Cartao({ p }: { p: Projeto }) {
   return (
     <article className={s.cartao} data-cartao>
       <div className={s.cartaoCorpo} data-corpo>
-        <div className={s.quadro}>
+        <div className={s.quadro} data-inclina>
           <Imagem p={p} nome={nome} largura={1280} altura={800} />
         </div>
         <div className={s.cartaoTexto}>
@@ -261,7 +364,7 @@ export default function Projects() {
         {t('projetos.lead')}
       </p>
 
-      <Ligno />
+      {BASICO ? <LignoBasico /> : <Ligno />}
       <Diretorio />
 
       <div className={s.pilha} ref={pilha}>
@@ -278,7 +381,9 @@ export default function Projects() {
           const nome = t(`projetos.itens.${p.id}.nome`)
           return (
             <article key={p.id} className={s.outro}>
-              <Imagem p={p} nome={nome} largura={800} altura={500} miniatura />
+              <div data-inclina>
+                <Imagem p={p} nome={nome} largura={800} altura={500} miniatura />
+              </div>
               <div>
                 <span className="status" data-s={p.status}>
                   {t(`projetos.status.${p.status}`)}

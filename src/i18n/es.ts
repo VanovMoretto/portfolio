@@ -9,6 +9,8 @@ const es: Mensagens = {
   tema: { rotulo: 'Tema claro', escuro: 'Tema oscuro', claro: 'Tema claro' },
   idioma: { rotulo: 'Idioma', escolher: 'Elegir idioma' },
 
+  abertura: { papel: 'Desarrollador full-stack e implementación de software' },
+
   faixa: [
     'Abierto a puestos de desarrollo e implementación',
     'Remoto o híbrido en el sur de Brasil',
@@ -32,6 +34,8 @@ const es: Mensagens = {
       'SaaS para carpinterías con 443 pruebas automáticas',
     ],
   },
+
+  manifesto: 'El buen código es el que el equipo usa el *lunes por la mañana.* Lo desarrollo, lo *implemento,* capacito a quien lo usa y me quedo cerca hasta que se vuelve *rutina.*',
 
   stack: {
     React: ['Ligno', 'Diretório de Serviços', 'Verto', 'Gestão da Família', 'Irius Gastronomia', 'Coworking'],
@@ -73,6 +77,12 @@ const es: Mensagens = {
       resumo: 'SaaS por suscripción para pequeñas carpinterías, donde cada una ve solo sus propios datos. El presupuesto toma el precio de las placas y herrajes de la tienda, con aviso de precio viejo, y el cliente aprueba por el enlace, firmando con el dedo. La aprobación se convierte en proyecto con cuotas, contrato, producción, entrega con acta firmada y posventa.',
       comoFunciona: 'Toda regla de seguridad vive en la base de datos: el montador usa la misma app y nunca ve un valor. Las operaciones con dinero corren de una sola vez en Postgres y se verifican con pruebas.',
       numeros: ['pruebas automáticas de las reglas de negocio', 'pruebas de la base en un Postgres descartable', 'migraciones versionadas de la base', 'roles con permisos en la propia base'],
+      passos: [
+        { t: 'Presupuesto con el precio de la tienda', d: 'Placas, cantos y herrajes salen del catálogo de la tienda, con aviso cuando el precio tiene más de 30 días.' },
+        { t: 'Un enlace por WhatsApp', d: 'El cliente abre el presupuesto en el celular, sin descargar nada y sin crear cuenta.' },
+        { t: 'Aprobado con el dedo', d: 'Firma en la pantalla y el presupuesto se vuelve proyecto al instante, con las cuotas armadas.' },
+        { t: 'Nada queda sin cobrar', d: 'Atrasadas, vence hoy y próximos días, con recibo en PDF y recordatorio amable por WhatsApp.' },
+      ],
       telas: 'Pantallas de Ligno en la computadora y el celular: presupuestos, por cobrar e inicio',
       ficticio: 'Imágenes del modo demostración, con datos ficticios.',
     },
@@ -198,6 +208,7 @@ const es: Mensagens = {
   contato: {
     titulo: '¿Hablamos?',
     lead: 'Busco puestos de desarrollador full-stack o de implementación de software, remotos o híbridos en Rio Grande do Sul, Brasil. Respondo rápido, en español, portugués o inglés.',
+    escrever: 'Escribir',
     curriculo: 'Descargar currículum (PDF)',
     whatsappValor: 'Mensaje directo',
     endereco: 'hello@vanovmoretto.com',

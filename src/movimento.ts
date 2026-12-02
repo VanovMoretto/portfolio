@@ -15,6 +15,35 @@ export const LARGO = '(min-width: 1000px)'
 
 export const EASE = 'expo.out'
 
+/* Modo do portfólio. Sem parâmetro: a versão ousada (abertura, manifesto, Ligno em cenas...).
+   ?modo=basic: a versão mais direta, para quem quer achar a informação rápido. */
+export const BASICO = (() => {
+  try {
+    return new URLSearchParams(location.search).get('modo') === 'basic'
+  } catch {
+    return false
+  }
+})()
+if (BASICO) document.documentElement.dataset.modo = 'basic'
+
+/* A abertura (contador + cortina) roda uma vez por visita, só para quem aceita movimento. */
+function decideAbertura() {
+  try {
+    if (BASICO || !matchMedia(MOVIMENTO).matches || sessionStorage.getItem('abertura')) return false
+    sessionStorage.setItem('abertura', '1')
+    return true
+  } catch {
+    return false
+  }
+}
+export const ABERTURA = decideAbertura()
+
+/** O topo da página espera a cortina subir para começar a própria entrada. */
+export function quandoAberto(fn: () => void) {
+  if (!ABERTURA || document.documentElement.dataset.aberto) return fn()
+  addEventListener('abertura', fn, { once: true })
+}
+
 /** Altura do topo fixo (faixa + barra), usada nos âncoras e nos cartões presos. */
 export const alturaTopo = () => document.querySelector<HTMLElement>('[data-topo]')?.offsetHeight ?? 0
 
@@ -88,9 +117,15 @@ export function useMovimento() {
       // títulos: palavras sobem de trás da máscara, com um leve giro
       gsap.utils.toArray<HTMLElement>('[data-revela="titulo"]').forEach((el) => {
         if (el.closest('[data-intro]')) return
-        gsap.from(el.querySelectorAll('.palavra > span'), {
-          yPercent: 118, rotate: 5, duration: 1.15, ease: EASE, stagger: 0.055, scrollTrigger: ao(el),
-        })
+        gsap.from(
+          el.querySelectorAll('.palavra > span'),
+          BASICO
+            ? { yPercent: 118, rotate: 5, duration: 1.15, ease: EASE, stagger: 0.055, scrollTrigger: ao(el) }
+            : {
+                yPercent: 120, rotationX: -80, transformPerspective: 700, transformOrigin: '50% 100%',
+                duration: 1.3, ease: EASE, stagger: 0.06, scrollTrigger: ao(el),
+              },
+        )
       })
 
       // blocos: sobem e aparecem
@@ -134,6 +169,25 @@ export function useMovimento() {
           { yPercent: -p, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } },
         )
       })
+
+      // inclinação pela velocidade do scroll: as capturas "arrastam" quando a página corre
+      const inclinaveis = BASICO ? [] : gsap.utils.toArray<HTMLElement>('[data-inclina]')
+      if (inclinaveis.length) {
+        const aplicar = inclinaveis.map((el) => gsap.quickSetter(el, 'skewY', 'deg'))
+        const atual = { v: 0 }
+        const solta = () => aplicar.forEach((f) => f(atual.v))
+        ScrollTrigger.create({
+          start: 0,
+          end: 'max',
+          onUpdate: (self) => {
+            const v = gsap.utils.clamp(-6, 6, self.getVelocity() / -320)
+            if (Math.abs(v) > Math.abs(atual.v)) {
+              atual.v = v
+              gsap.to(atual, { v: 0, duration: 0.9, ease: 'power3', overwrite: true, onUpdate: solta })
+            }
+          },
+        })
+      }
 
       // números que contam até o valor
       gsap.utils.toArray<HTMLElement>('[data-contar]').forEach((el) => {

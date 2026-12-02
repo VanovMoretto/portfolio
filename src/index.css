@@ -141,6 +141,16 @@ html.tema-suave *, html.tema-suave *::before, html.tema-suave *::after {
 /* títulos: cada palavra numa máscara, para subir de trás dela */
 .palavra { display: inline-block; overflow: hidden; vertical-align: top; padding: .12em 0 .14em; margin: -.12em 0 -.14em }
 .palavra > span { display: inline-block; transform-origin: 0 100% }
+.letras { display: inline-block; transform-style: preserve-3d }
+.letra { display: inline-block; transform-origin: 50% 100% }
+
+/* grão de filme por cima de tudo: dá textura às cores chapadas */
+body::after {
+  content: ''; position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: .055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+:root[data-theme='light'] body::after { opacity: .04 }
+:root[data-modo='basic'] body::after { display: none }
 
 /* o conteúdo começa abaixo do topo fixo */
 #suave-conteudo { padding-top: var(--topo, 113px) }

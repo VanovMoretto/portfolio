@@ -1,0 +1,21 @@
+.abertura {
+  position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; justify-content: space-between;
+  padding: clamp(24px, 5vw, 64px); background: #0f1012; color: #ededef;
+  clip-path: inset(0% 0% 0% 0%);
+}
+.topo { display: grid; gap: 10px; overflow: hidden }
+.nome {
+  display: flex; font-family: var(--titulo); font-stretch: 120%; font-weight: 800;
+  font-size: clamp(2rem, 6vw, 5rem); line-height: 1; letter-spacing: -.035em; overflow: hidden;
+}
+.mascara { display: inline-block; overflow: hidden; padding-bottom: .08em }
+.mascara > span { display: inline-block }
+.papel { overflow: hidden; color: #a1a1aa; font-size: clamp(.9375rem, 1.6vw, 1.125rem) }
+.papel > span { display: inline-block }
+.base { position: relative; overflow: hidden }
+.numero {
+  display: block; font-family: var(--titulo); font-stretch: 125%; font-weight: 900; line-height: .82;
+  font-size: clamp(6rem, 24vw, 22rem); letter-spacing: -.05em; font-variant-numeric: tabular-nums;
+  color: transparent; -webkit-text-stroke: 1.5px #818cf8;
+}
+.carga { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #818cf8; transform-origin: 0 50% }

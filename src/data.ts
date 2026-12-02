@@ -40,6 +40,13 @@ export const ligno = {
   tags: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Cloudflare Pages', 'PWA', 'Vitest'],
   imagem: 'projetos/ligno.webp',
   numeros: [310, 133, 22, 4],
+  // uma tela para cada passo da história do orçamento
+  telas: [
+    'projetos/ligno/app-orcamentos.webp',
+    'projetos/ligno/app-aprovar.webp',
+    'projetos/ligno/app-assinar.webp',
+    'projetos/ligno/app-receber.webp',
+  ],
 }
 
 // Diretório de Serviços: só imagens e texto (sem demo nem código, por contrato)

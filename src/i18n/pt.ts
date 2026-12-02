@@ -7,6 +7,8 @@ const pt = {
   tema: { rotulo: 'Tema claro', escuro: 'Tema escuro', claro: 'Tema claro' },
   idioma: { rotulo: 'Idioma', escolher: 'Escolher idioma' },
 
+  abertura: { papel: 'Desenvolvedor full-stack e implantação de software' },
+
   faixa: [
     'Aberto a vagas de desenvolvimento e implantação de software',
     'Remoto ou híbrido no RS',
@@ -30,6 +32,8 @@ const pt = {
       'SaaS para marcenarias com 443 testes automáticos',
     ],
   },
+
+  manifesto: 'Código bom é o que a equipe usa na *segunda de manhã.* Eu desenvolvo, *implanto,* treino quem vai usar e fico por perto até o sistema virar *rotina.*',
 
   stack: {
     React: ['Ligno', 'Diretório de Serviços', 'Verto', 'Gestão da Família', 'Irius Gastronomia', 'Coworking'],
@@ -71,6 +75,12 @@ const pt = {
       resumo: 'SaaS por assinatura para pequenas marcenarias, em que cada uma vê só os próprios dados. O orçamento puxa o preço das chapas e ferragens da loja, com aviso de preço velho, e o cliente aprova pelo link, assinando com o dedo. A aprovação vira projeto com parcelas, contrato, produção, entrega com termo assinado e pós-venda.',
       comoFunciona: 'Toda regra de segurança fica no banco: o montador usa o mesmo app e nunca vê um valor. As operações com dinheiro rodam de uma vez no Postgres e são conferidas por testes.',
       numeros: ['testes automáticos das regras de negócio', 'testes do banco, num Postgres descartável', 'migrações versionadas do banco', 'papéis com permissões no próprio banco'],
+      passos: [
+        { t: 'Orçamento com o preço da loja', d: 'Chapas, fitas e ferragens saem do catálogo da loja, com aviso quando o preço tem mais de 30 dias.' },
+        { t: 'Um link pelo WhatsApp', d: 'O cliente abre o orçamento no celular, sem baixar nada e sem criar conta.' },
+        { t: 'Aprovado com o dedo', d: 'Ele assina na tela e o orçamento vira projeto na hora, com as parcelas montadas.' },
+        { t: 'Nada fica sem receber', d: 'Atrasadas, vence hoje e próximos dias, com recibo em PDF e lembrete educado pelo WhatsApp.' },
+      ],
       telas: 'Telas do Ligno no computador e no celular: orçamentos, a receber e início',
       ficticio: 'Imagens do modo demonstração, com dados fictícios.',
     },
@@ -196,6 +206,7 @@ const pt = {
   contato: {
     titulo: 'Vamos conversar?',
     lead: 'Procuro vagas de desenvolvedor full-stack ou de implantação de software, remotas ou híbridas no Rio Grande do Sul. Respondo rápido, em português, inglês ou espanhol.',
+    escrever: 'Escrever',
     curriculo: 'Baixar currículo (PDF)',
     whatsappValor: 'Mensagem direta',
     endereco: 'contato@vanovmoretto.com',
